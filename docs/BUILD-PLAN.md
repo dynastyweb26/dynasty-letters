@@ -53,28 +53,32 @@ Build these to match design/screens exactly, using mock data in src/lib/mock.ts 
 4. Compare each page with its .dc.html file side by side before committing. One commit per component or page.
 ```
 
-## Phase 2 — Database and catalog (careful)
+## Phase 2 — Catalog database (careful)
+
+For now the store shares the existing `dynasty-hub` Supabase project. To keep it apart from the hub:
+- Every store table and function starts with `dl_` (for example `dl_products`). Never touch any other table, function, policy or setting in that project.
+- Only the catalog lives there: `dl_artists` and `dl_products`, both public read-only.
+- Customer data (profiles, recipients, saved cards, orders, custom requests) waits for the store's own Supabase project, set up at the start of Phase 4. Sign-in can't share the hub's login system.
 
 ```
-Read CLAUDE.md first. Use the Supabase MCP.
+Read CLAUDE.md and docs/BUILD-PLAN.md first. Work on branch phase-2-catalog.
 
-1. Create migrations for:
-   - artists (slug, name, bio, portrait_url)
-   - products (slug, title, artist_id, price_cents, sizes jsonb, occasions text[], tones text[], cover_url, inside_url, default_poem, active)
-   - profiles (id = auth user id, name, phone)
-   - recipients (user_id, name, relationship, address fields, is_default)
-   - saved_cards (user_id, product_id)
-   - orders (user_id nullable for guests, email, status enum placed/printing/shipped/delivered/cancelled, totals in cents, ship_to jsonb, gift_note, hide_price, arrive_by, stripe_payment_intent_id unique, guest_token)
-   - order_items (order_id, product_id, size, quantity, unit_price_cents, poem_text, to_name, from_name)
-   - custom_requests (recipient, relationship, occasion, arrive_by, tone, story, design_choice, name, email, phone, call_time, status, user_id nullable)
-2. RLS on every table:
-   - artists and active products: public read.
-   - profiles, recipients, saved_cards: owner only.
-   - orders, order_items: owner read only. No client insert. Updates only through a security-definer function that lets the owner edit poem_text while the order status is 'placed'.
-   - custom_requests: anyone can insert, only owner can read.
-3. Seed artists and products from src/lib/mock.ts.
-4. Swap the browse pages from mock data to Supabase (server components).
-5. Run the Supabase security advisors and fix every warning. Show me the migration SQL before applying it.
+Part A, two fixes from the Phase 1 review (one commit each):
+1. Card stage: on the product page the card opens fully by itself about 1 second after load. Tapping toggles open and closed. With prefers-reduced-motion, show it open with no animation.
+2. Hide artists for v1: add a SHOW_ARTISTS = false flag. When false, remove "Our Artists" from the header, mobile menu, mega menu and footer, make /artists and /artists/[slug] return notFound(), and credit every card "Hand-drawn by Dynasty Letters" on tiles and product pages. Keep the artist code for later.
+
+Part B, catalog database. Use the Supabase MCP on project dynasty-hub (qelndoogdfkflwbbaigz).
+That project also runs a separate client app. Only create objects whose names start with dl_. Do not change any other table, function, policy, trigger, storage bucket or auth setting.
+1. Write migrations in supabase/migrations/ for:
+   - dl_artists (id, slug unique, name, bio, portrait_url, created_at). Seed one row: Dynasty Letters.
+   - dl_products (id, slug unique, title, artist_id, description, price_cents int > 0, sizes jsonb with price_cents per size, occasions text[], tones text[], recipients text[], cover_url, inside_url, photo_url, default_poem text, poem_max_lines int default 12, active bool default true, sort_order int, created_at, updated_at).
+   - RLS on both. Public (anon + authenticated) SELECT only, products only where active. No insert, update or delete policies.
+   - Indexes on slug, active, and GIN on occasions and tones.
+2. Seed dl_products from src/lib/mock.ts.
+3. Push the branch and STOP before applying anything. I'll have the SQL reviewed first.
+4. After I say "apply": apply the migrations, run the Supabase security and performance advisors, and fix anything about dl_ objects.
+5. Switch the browse pages from mock data to Supabase (server components, publishable key only). Keep mock.ts for tests.
+6. Push and give me the preview link.
 ```
 
 ## Phase 3 — Poem editor, preview and cart
@@ -92,6 +96,8 @@ Read CLAUDE.md and design/README.md first.
 
 ## Phase 4 — Sign in and account (careful)
 
+Starts with moving the store to its own Supabase project: re-run the dl_ migrations there, then add profiles, recipients and saved_cards (owner-only RLS).
+
 ```
 Read CLAUDE.md and design/README.md first.
 
@@ -103,6 +109,8 @@ Read CLAUDE.md and design/README.md first.
 ```
 
 ## Phase 5 — Checkout and payments (careful)
+
+Creates orders, order_items and custom_requests in the store's own project, with the RLS rules from the original plan (owner read only, no client inserts, poem edits only through a security-definer function while status is 'placed').
 
 ```
 Read CLAUDE.md and design/README.md first. Use the Stripe MCP.
