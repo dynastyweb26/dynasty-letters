@@ -28,6 +28,22 @@
   /* Radius */
   --radius-brand: 8px;
 
+  /* Secondary palette used across design/screens */
+  --color-sand: #efe8da; /* header select, soft fills */
+  --color-line-strong: #d9cfbc; /* select / chip borders */
+  --color-field: #cfc5b2; /* input borders */
+  --color-cream: #efe4cb; /* promo strip */
+  --color-ivory-muted: #d6d0c4; /* muted text on charcoal */
+  --color-gold-light: #e3c67f; /* gold text on charcoal */
+  --color-gold-dark: #b48d35; /* primary button border */
+  --color-tile: #f3ecdf; /* tile + thumbnail wells */
+  --color-stage: #f2ebdd; /* product card stage */
+  --color-paper: #fffdf8; /* inside of a card */
+  --color-card: #fbf6ea; /* default cover tint */
+  --color-note: #f1e4c2; /* sticky notes, portrait fill */
+  --color-link-hover: #5e4813;
+  --color-dot: #cfc5b2; /* carousel dots */
+
   /* Fonts: headings / body + UI + step numbers / To-From + poem previews only */
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -39,27 +55,66 @@
   --foreground: var(--color-ink);
   --radius: var(--radius-brand);
 
-  /*
-   * Paper grain: fractal noise, desaturated, very low alpha.
-   * Tiled 240px so it stays cheap; multiply keeps it a texture, not a tint.
-   */
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .38 0 0 0 0 .31 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* Paper grain from design/screens: two offset dot grids, ink + gold, very faint. */
+  --paper-grain:
+    radial-gradient(rgba(43, 42, 46, 0.035) 0.6px, transparent 0.9px),
+    radial-gradient(rgba(138, 106, 31, 0.03) 0.6px, transparent 0.9px);
 }
 
-body {
-  background-color: var(--background);
-  background-image: var(--paper-grain);
-  background-repeat: repeat;
-  color: var(--foreground);
-  font-family: var(--font-sans);
+@layer base {
+  body {
+    background-color: var(--background);
+    background-image: var(--paper-grain);
+    background-size: 4px 4px, 7px 7px;
+    background-position: 0 0, 2px 3px;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--color-link);
+  }
+  a:hover {
+    color: var(--color-link-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-charcoal);
+    width: 18px;
+    height: 18px;
+    margin: 0;
+  }
+
+  button {
+    cursor: pointer;
+  }
 }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-serif);
-  font-weight: 600;
+/* Paper dot texture used on covers and the card stage */
+@utility paper-dots {
+  background-image: radial-gradient(rgba(43, 42, 46, 0.05) 0.6px, transparent 0.9px);
+  background-size: 4px 4px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Glossy header / footer gradient */
