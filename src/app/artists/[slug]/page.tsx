@@ -38,7 +38,43 @@ export default async function ArtistPage({ params }: PageProps<"/artists/[slug]"
 
   return (
     <PageShell active="Our Artists">
-      <main className="mx-auto box-border w-full max-w-[1440px] px-4 pb-12 pt-[18px] md:px-6">
+      <main className="mx-auto box-border w-full max-w-[1440px] px-4 pb-0 pt-3 md:px-6 md:pb-12 md:pt-[18px]">
+        {/* ---------------- Mobile (ArtistProfileMobile board) ---------------- */}
+        <div className="md:hidden">
+          <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
+            <Link href="/artists">Our Artists</Link> › <span className="text-ink">{artist.name}</span>
+          </nav>
+          <section aria-labelledby="apm-h" className="mt-3 rounded-brand border border-line bg-white px-[18px] py-5">
+            <div className="flex items-center gap-4">
+              <div className="w-[110px] flex-none">
+                <ArtistPortrait variant={artist.portrait} bg={artist.portraitBg} who={artist.name} />
+              </div>
+              <div>
+                <div className="text-[12px] text-muted">
+                  {artist.role} · {artist.home}
+                </div>
+                <h1 id="apm-h" className="mb-0 mt-0.5 font-serif text-[32px] font-semibold leading-[1.05]">
+                  {artist.name}
+                </h1>
+              </div>
+            </div>
+            <div className="mt-3 font-hand text-[22px] text-charcoal">&ldquo;{artist.quote}&rdquo;</div>
+            <p className="mb-0 mt-2 text-[15px] leading-[1.65]">{artist.bio[0]}</p>
+            <dl className="mb-0 mt-3.5 flex gap-7 text-[14px]">
+              <div>
+                <dt className="text-[12px] text-muted">Cards</dt>
+                <dd className="mb-0 ml-0 mt-0.5 text-[17px] font-semibold">{cards.length}</dd>
+              </div>
+              <div>
+                <dt className="text-[12px] text-muted">With us since</dt>
+                <dd className="mb-0 ml-0 mt-0.5 text-[17px] font-semibold">{artist.since}</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+
+        {/* ---------------- Desktop (ArtistProfile board) ---------------- */}
+        <div className="hidden md:block">
         <nav aria-label="Breadcrumb" className="flex gap-2 text-[13px] text-muted">
           <Link href="/">Home</Link>
           <span aria-hidden="true">›</span>
@@ -76,6 +112,7 @@ export default async function ArtistPage({ params }: PageProps<"/artists/[slug]"
             </dl>
           </div>
         </section>
+        </div>
 
         <ArtistCards firstName={firstName} cards={cards.map(toFilterCard)} chips={chips} />
       </main>

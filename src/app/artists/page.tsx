@@ -27,7 +27,57 @@ export default async function ArtistsPage() {
 
   return (
     <PageShell active="Our Artists">
-      <main className="mx-auto box-border w-full max-w-[1440px] px-4 pb-12 pt-[18px] md:px-6">
+      {/* ---------------- Mobile (ArtistsMobile board) ---------------- */}
+      <main className="px-4 pt-3 md:hidden">
+        <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
+          <Link href="/">Home</Link> › <span className="text-ink">Our Artists</span>
+        </nav>
+        <h1 className="relative mb-0 mt-2 inline-block font-serif text-[34px] font-semibold leading-[1.1]">
+          Our Artists
+          <Underline className="absolute -bottom-1.5 left-0 h-2 w-full" />
+        </h1>
+        <p className="mb-0 mt-3.5 text-[15px] leading-[1.55]">Every cover is drawn by hand, by a real person with a pen.</p>
+        <div className="mt-[18px] flex flex-col gap-3.5">
+          {artists.map((a) => {
+            const cards = all.filter((c) => c.artistSlug === a.slug);
+            const covers = sortCards(cards, "best").slice(0, 3);
+            return (
+              <article key={a.slug} className="flex flex-col gap-3 rounded-brand border border-line bg-white p-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-[84px] flex-none">
+                    <ArtistPortrait variant={a.portrait} bg={a.portraitBg} who={a.name} />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="m-0 font-serif text-[24px] font-semibold leading-[1.1]">{a.name}</h2>
+                    <p className="mb-0 mt-1 text-[14px] leading-[1.45]">{a.line}</p>
+                    <div className="mt-1 text-[12px] text-muted">
+                      {cards.length} {cards.length === 1 ? "card" : "cards"}
+                    </div>
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {covers.map((c) => (
+                    <Link key={c.slug} href={href.card(c.slug)} aria-label={c.title} className="grid h-24 place-items-center rounded-md bg-tile">
+                      <span className="block w-[50px] shadow-[0_4px_8px_rgba(43,42,46,0.16)]">
+                        <CoverFor card={c} sizes="60px" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+                <Link
+                  href={href.artist(a.slug)}
+                  className="grid h-[46px] place-items-center rounded-brand border border-charcoal bg-white text-[15px] font-semibold text-ink no-underline hover:text-ink"
+                >
+                  See their cards
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+      </main>
+
+      {/* ---------------- Desktop (Artists board) ---------------- */}
+      <main className="mx-auto box-border hidden w-full max-w-[1440px] px-6 pb-12 pt-[18px] md:block">
         <nav aria-label="Breadcrumb" className="flex gap-2 text-[13px] text-muted">
           <Link href="/">Home</Link>
           <span aria-hidden="true">›</span>
@@ -35,7 +85,7 @@ export default async function ArtistsPage() {
         </nav>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-[640px]">
-            <h1 className="relative m-0 inline-block font-serif text-[36px] font-semibold leading-[1.05] md:text-[44px]">
+            <h1 className="relative m-0 inline-block font-serif text-[44px] font-semibold leading-[1.05]">
               Our Artists
               <Underline className="absolute -bottom-[7px] left-0 h-[9px] w-full" />
             </h1>

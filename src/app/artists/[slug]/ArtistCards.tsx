@@ -21,9 +21,26 @@ export function ArtistCards({ firstName, cards, chips }: { firstName: string; ca
     );
   }, [cards, chip, sort]);
 
+  const sortSelect = (id: string, cls: string) => (
+    <select id={id} value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={cls}>
+      <option value="best">Best selling</option>
+      <option value="new">Newest</option>
+      <option value="price-asc">Price: low to high</option>
+    </select>
+  );
+
   return (
     <>
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+      {/* Mobile header (ArtistProfileMobile board) */}
+      <div className="mt-[22px] flex items-center justify-between gap-2.5 md:hidden">
+        <h2 className="m-0 font-serif text-[24px] font-semibold">Cards by {firstName}</h2>
+        <label htmlFor="apm-sort" className="sr-only">
+          Sort by
+        </label>
+        {sortSelect("apm-sort", "h-11 rounded-brand border border-field bg-white px-2.5 font-sans text-[14px] text-ink")}
+      </div>
+
+      <div className="mt-7 hidden flex-wrap items-center justify-between gap-3 md:flex">
         <h2 className="relative m-0 inline-block font-serif text-[30px] font-semibold">
           Cards by {firstName}{" "}
           <span className="font-sans text-[15px] font-normal text-muted">
@@ -45,7 +62,7 @@ export function ArtistCards({ firstName, cards, chips }: { firstName: string; ca
           </select>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 pt-3 md:mx-0 md:mt-4 md:flex-wrap md:overflow-visible md:p-0">
         {[{ key: "all", label: "All" }, ...chips].map((c) => {
           const on = chip === c.key;
           return (
@@ -57,24 +74,24 @@ export function ArtistCards({ firstName, cards, chips }: { firstName: string; ca
                 setChip(c.key);
                 setLimit(PAGE);
               }}
-              className={`h-[38px] rounded-full border px-4 font-sans text-sm font-medium ${on ? "border-charcoal bg-charcoal text-ivory" : "border-line-strong bg-white text-ink"}`}
+              className={`h-10 flex-none rounded-full border px-4 font-sans text-[14px] font-medium md:h-[38px] ${on ? "border-charcoal bg-charcoal text-ivory" : "border-line-strong bg-white text-ink"}`}
             >
               {c.label}
             </button>
           );
         })}
       </div>
-      <div className="mt-[22px] grid gap-x-6 gap-y-8" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(220px, 40vw), 1fr))" }}>
+      <div className="mt-4 grid grid-cols-2 gap-x-3.5 gap-y-6 md:mt-[22px] md:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] md:gap-x-6 md:gap-y-8">
         {list.slice(0, limit).map((c) => (
           <ProductTile key={c.slug} card={c} />
         ))}
       </div>
       {list.length > limit ? (
-        <div className="mt-8 text-center">
+        <div className="mt-1 text-center md:mt-8">
           <button
             type="button"
             onClick={() => setLimit(limit + PAGE)}
-            className="inline-flex h-[46px] items-center rounded-brand border border-charcoal bg-white px-[26px] font-sans text-[15px] font-semibold text-ink"
+            className="grid h-12 w-full place-items-center rounded-brand border border-charcoal bg-white px-[26px] font-sans text-[15px] font-semibold text-ink md:inline-flex md:h-[46px] md:w-auto md:items-center"
           >
             Show more of {firstName}&apos;s cards
           </button>
