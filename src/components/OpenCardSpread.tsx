@@ -12,9 +12,11 @@ const PAPER_DOTS = "radial-gradient(rgba(43,42,46,0.05) 0.6px, transparent 0.9px
 export function InsideCoverPanel({ line, artistName, className = "", style }: { line: string; artistName: string; className?: string; style?: React.CSSProperties }) {
   return (
     <div
-      className={`relative box-border flex aspect-[5/7] w-full flex-col items-center justify-center bg-card ${className}`}
-      style={{ containerType: "inline-size", backgroundImage: PAPER_DOTS, backgroundSize: "4px 4px", padding: "13cqw 10.9cqw", gap: "4.35cqw", ...style }}
+      className={`relative aspect-[5/7] w-full bg-card ${className}`}
+      style={{ containerType: "inline-size", backgroundImage: PAPER_DOTS, backgroundSize: "4px 4px", ...style }}
     >
+      {/* Padding lives on this inner box: cqw on the container itself would resolve against its parent */}
+      <div className="absolute inset-0 box-border flex flex-col items-center justify-center" style={{ padding: "13cqw 10.9cqw", gap: "4.35cqw" }}>
       <svg aria-hidden="true" viewBox="0 0 120 70" className="w-[36%]">
         <g fill="none" stroke="#C9A24B" strokeWidth="1.3" strokeLinecap="round">
           <path d="M10 40 C30 20 46 20 60 36 C74 20 90 20 110 40" />
@@ -24,6 +26,7 @@ export function InsideCoverPanel({ line, artistName, className = "", style }: { 
       </svg>
       <div className="whitespace-pre-line text-center font-hand leading-[1.2] text-charcoal" style={{ fontSize: "7.4cqw" }}>
         {line}
+      </div>
       </div>
       <div className="absolute inset-x-0 text-center leading-normal text-muted" style={{ bottom: "7.8cqw", fontSize: "max(10px, 3cqw)" }}>
         Illustration by {artistName}
@@ -42,14 +45,15 @@ export function PoemPanel({ lines, to, from, className = "", style }: { lines: s
   const poemSize = n > 10 ? "4.46cqw" : n > 8 ? "4.9cqw" : "5.33cqw";
   return (
     <div
-      className={`relative box-border flex aspect-[5/7] w-full flex-col justify-center bg-paper text-center ${className}`}
-      style={{ containerType: "inline-size", padding: "10.9cqw 7.8cqw 9.6cqw", ...style }}
+      className={`relative aspect-[5/7] w-full bg-paper text-center ${className}`}
+      style={{ containerType: "inline-size", ...style }}
     >
       <div
         aria-hidden="true"
         className="absolute inset-y-0 left-0"
         style={{ width: "6.5cqw", background: "linear-gradient(90deg, rgba(43,42,46,0.14) 0%, rgba(43,42,46,0) 100%)" }}
       />
+      <div className="absolute inset-0 box-border flex flex-col justify-center" style={{ padding: "10.9cqw 7.8cqw 9.6cqw" }}>
       <div className="min-h-[1em] text-left font-hand text-charcoal" style={{ fontSize: "7.4cqw", marginBottom: "4.35cqw" }}>
         {to ? `${to},` : ""}
       </div>
@@ -65,6 +69,7 @@ export function PoemPanel({ lines, to, from, className = "", style }: { lines: s
       </svg>
       <div className="min-h-[1em] text-right font-hand text-charcoal" style={{ fontSize: "7.4cqw", marginTop: "3.5cqw" }}>
         {from}
+      </div>
       </div>
     </div>
   );
@@ -85,6 +90,7 @@ export function OpenCardSpread({
 }) {
   return (
     <div className="w-full font-sans text-ink" style={{ containerType: "inline-size" }}>
+      {/* cqw here resolves against this outer container */}
       <div className="flex justify-center" style={{ perspective: "220cqw", padding: "2cqw 0 4cqw" }}>
         <div className="w-[46%]" style={{ transform: "rotateY(18deg)", transformOrigin: "right center", boxShadow: "-2.6cqw 3.6cqw 5.6cqw rgba(43,42,46,0.2)" }}>
           <InsideCoverPanel line={insideLine} artistName={artistName} />
