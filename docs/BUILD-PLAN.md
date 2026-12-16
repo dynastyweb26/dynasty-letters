@@ -16,7 +16,12 @@ Phases marked **careful** touch the database, auth or money. Review those diffs 
 | 7 | Custom poem request | |
 | 8 | Mobile pass, accessibility, SEO, real card art | |
 
-Later (not v1): reviews, important-date reminders, multi-address orders, bundles, gift add-ons.
+Decisions made after Phase 1:
+- The card on the product page opens fully by itself about 1 second after load. Tapping toggles it. With reduced motion, it shows open with no animation.
+- Artists are hidden for v1. Every card is credited "Hand-drawn by Dynasty Letters". The /artists pages stay in the code but are switched off with a flag, ready for when more artists join.
+- No made-up reviews or ratings anywhere until real reviews exist.
+
+Later (not v1): reviews, important-date reminders, multi-address orders, bundles, gift add-ons, artist pages.
 
 ---
 
