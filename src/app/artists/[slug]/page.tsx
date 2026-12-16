@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/artists/[slug]">)
   return a ? { title: a.name, description: a.line } : {};
 }
 
-/** Artist profile (design/screens/ArtistProfile.dc.html). Average rating is left out until reviews exist. */
+/** Artist profile (design/screens/ArtistProfile.dc.html). */
 export default async function ArtistPage({ params }: PageProps<"/artists/[slug]">) {
   if (!SHOW_ARTISTS) notFound();
   const { slug } = await params;

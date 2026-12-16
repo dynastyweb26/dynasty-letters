@@ -15,7 +15,6 @@ export type TileCard = Pick<
 /**
  * Product tile (design/screens/Tile.dc.html). Hover (or focus) flips the cover to
  * show the start of the poem inside. `compact` drops the Add to cart button.
- * Ratings from the design are left out until reviews exist (Later list).
  */
 export function ProductTile({ card, compact = false, flipped = false }: { card: TileCard; compact?: boolean; flipped?: boolean }) {
   const [hover, setHover] = useState(false);

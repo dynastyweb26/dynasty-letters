@@ -134,7 +134,6 @@ const allFooterColumns: { title: string; links: { label: string; href: string }[
       { label: "Our story", href: "#" },
       { label: "Our artists", href: "/artists" },
       { label: "Become an artist", href: "#" },
-      { label: "Reviews", href: "#" },
     ],
   },
 ];
