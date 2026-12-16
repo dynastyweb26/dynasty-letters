@@ -1,9 +1,9 @@
-import { artistOf, type Card } from "./catalog";
+import { creditOf, type Card } from "./catalog";
 import type { TileCard } from "@/components/ProductTile";
 
 /** Server-side: shape catalog cards for ProductTile (a client component). */
 export function toTile(card: Card): TileCard {
-  const a = artistOf(card);
+  const credit = creditOf(card);
   return {
     slug: card.slug,
     title: card.title,
@@ -14,8 +14,8 @@ export function toTile(card: Card): TileCard {
     poem: card.poem,
     isNew: card.isNew,
     sizes: card.sizes,
-    artistName: a.name,
-    artistSlug: a.slug,
+    artistName: credit.name,
+    artistHref: credit.href,
   };
 }
 

@@ -9,7 +9,7 @@ import { formatPrice, href, type Card } from "@/lib/catalog";
 export type TileCard = Pick<
   Card,
   "slug" | "title" | "motif" | "word" | "tint" | "photo" | "poem" | "isNew" | "sizes"
-> & { artistName: string; artistSlug: string };
+> & { artistName: string; /** null while artists are hidden (studio credit) */ artistHref: string | null };
 
 /**
  * Product tile (design/screens/Tile.dc.html). Hover (or focus) flips the cover to
@@ -67,7 +67,13 @@ export function ProductTile({ card, compact = false, flipped = false }: { card: 
         {card.title}
       </Link>
       <div className="text-[13px] text-muted">
-        by <Link href={href.artist(card.artistSlug)}>{card.artistName}</Link>
+        {card.artistHref ? (
+          <>
+            by <Link href={card.artistHref}>{card.artistName}</Link>
+          </>
+        ) : (
+          <>Hand-drawn by {card.artistName}</>
+        )}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-lg font-semibold">{formatPrice(card.sizes[0].priceCents)}</span>

@@ -6,6 +6,7 @@ import { ProductTile } from "@/components/ProductTile";
 import {
   artistOf,
   cardsByArtist,
+  creditOf,
   feelingLabels,
   getCard,
   getCards,
@@ -15,6 +16,7 @@ import {
   toneLabels,
   type Card,
 } from "@/lib/catalog";
+import { SHOW_ARTISTS } from "@/lib/flags";
 import { deliveryPromo } from "@/lib/mock";
 import type { NavLabel } from "@/lib/nav";
 import { toTile, toTiles } from "@/lib/tiles";
@@ -51,6 +53,7 @@ export default async function ProductPage({ params }: PageProps<"/cards/[slug]">
   if (!card) notFound();
 
   const artist = artistOf(card);
+  const credit = creditOf(card);
   const feeling = feelingLabels[card.feeling];
   const related = relatedCards(card, 6);
   const artistCount = cardsByArtist(artist.slug).length;
@@ -72,7 +75,7 @@ export default async function ProductPage({ params }: PageProps<"/cards/[slug]">
       { label: feeling, href: href.category(card.feeling) },
       { label: occasionLabels[card.occasions[0]], href: href.category(card.occasions[0]) },
     ],
-    artist: { name: artist.name, href: href.artist(artist.slug) },
+    artist: credit,
     stage: {
       title: card.title,
       motif: card.motif,
@@ -87,7 +90,7 @@ export default async function ProductPage({ params }: PageProps<"/cards/[slug]">
   const pairs = [card, ...related.slice(0, 2)].map((c) => ({
     slug: c.slug,
     title: c.title,
-    note: c.slug === card.slug ? c.title : `by ${artistOf(c).name}`,
+    note: c.slug === card.slug ? c.title : `by ${creditOf(c).name}`,
     priceCents: c.sizes[0].priceCents,
     motif: c.motif,
     word: c.word,
@@ -112,6 +115,7 @@ export default async function ProductPage({ params }: PageProps<"/cards/[slug]">
                 {p}
               </p>
             ))}
+            {SHOW_ARTISTS ? (
             <div className="mt-[18px] flex items-center gap-3 border-t border-line pt-4">
               <span className="grid h-12 w-12 place-items-center rounded-full bg-note font-serif text-xl font-semibold">{artist.initials}</span>
               <span className="text-sm leading-[1.4]">
@@ -122,6 +126,7 @@ export default async function ProductPage({ params }: PageProps<"/cards/[slug]">
                 </Link>
               </span>
             </div>
+            ) : null}
           </section>
 
           <section aria-labelledby="more-h" className="mt-6 rounded-brand border border-line bg-white px-5 pb-6 pt-5">

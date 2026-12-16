@@ -399,9 +399,9 @@ export const cards: Card[] = [
       "every tomorrow is home. I know.",
     ],
     description:
-      "A quiet, hopeful love card for the person you'd choose again tomorrow. Amara drew the heart in fine ink, then we pressed it in gold foil on cream cardstock. Inside: a six-line poem you can keep or make your own.",
+      "A quiet, hopeful love card for the person you'd choose again tomorrow. The heart is drawn in fine ink, then pressed in gold foil on cream cardstock. Inside: a six-line poem you can keep or make your own.",
     about: [
-      "Amara Okafor draws every heart twice: once to get the shape, once to get the feeling. This one started as a sketch in the margin of a letter she never mailed. We kept the second outline on purpose, so it reads like ink on paper, not a stamp.",
+      "The heart is drawn twice: once for the shape, once for the feeling. We kept the second outline on purpose, so it reads like ink on paper, not a stamp.",
       "The poem was written for people who say more with \"good morning\" than with grand speeches. Keep it as it is, or change any line before we print.",
     ],
     rank: 1,
@@ -430,7 +430,7 @@ export const cards: Card[] = [
     description:
       "Two birds on a wire and the word that starts every good day. Inside: a four-line poem about the hello that never gets old.",
     about: [
-      "Jonah drew these two birds from his kitchen window, one early morning in March.",
+      "Two birds on one wire, drawn in pen with a single wash of gold.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 2,
@@ -459,7 +459,7 @@ export const cards: Card[] = [
     description:
       "A crescent moon and a scatter of stars for someone far away. Inside: a goodnight poem for long distances.",
     about: [
-      "Lena drew this moon for a sister who moved overseas, then kept drawing it for everyone else.",
+      "A crescent moon and a few stars, drawn for anyone who misses someone far away.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 3,
@@ -488,7 +488,7 @@ export const cards: Card[] = [
     description:
       "An envelope with a gold wax seal, for the person who has all of you. Inside: a four-line poem you can keep or rewrite.",
     about: [
-      "Amara drew the envelope flat and the seal by hand, so no two lines are quite the same.",
+      "The envelope is drawn flat and the seal by hand, so no two lines are quite the same.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 4,
@@ -517,7 +517,7 @@ export const cards: Card[] = [
     description:
       "A milestone anniversary card for a love that kept saying yes. Inside: a poem for the long haul.",
     about: [
-      "Priya drew this heart for her own grandparents' anniversary.",
+      "A bold ink heart made for big anniversaries.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 9,
@@ -545,7 +545,7 @@ export const cards: Card[] = [
     ],
     description: "A no-reason card for someone who is reason enough. Inside: a short, light poem.",
     about: [
-      "Thomas drew these birds as a break from lilies, and kept them.",
+      "Two small birds and a heart, drawn light and simple.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 10,
@@ -573,7 +573,7 @@ export const cards: Card[] = [
     ],
     description: "Three balloons for the brightest person in the room. Inside: a birthday poem made to be read out loud.",
     about: [
-      "Priya's balloons never stay in the frame, and that is the point.",
+      "The balloons never quite stay in the frame, and that is the point.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 5,
@@ -601,7 +601,7 @@ export const cards: Card[] = [
     ],
     description: "A single lily for the days when words are hardest. Inside: a gentle poem of comfort.",
     about: [
-      "Thomas drew this lily from his own garden, the week his father passed.",
+      "A single lily, drawn with soft lines and plenty of room on the page.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 6,
@@ -629,7 +629,7 @@ export const cards: Card[] = [
     ],
     description: "A live oak branch and two honest words. Inside: a thank-you poem for the people who showed up.",
     about: [
-      "Mae draws every branch in one continuous line, without lifting the pen.",
+      "The branch is drawn in one continuous line, without lifting the pen.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 7,
@@ -657,7 +657,7 @@ export const cards: Card[] = [
     ],
     description: "A sunrise for the newest person in the family. Inside: a welcome poem for a new baby.",
     about: [
-      "Jonah drew this sunrise the morning his niece was born.",
+      "A small sunrise for a brand-new start.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     isNew: true,
@@ -686,7 +686,7 @@ export const cards: Card[] = [
     ],
     description: "A quiet branch for someone who needs to know you're near. Inside: a poem that sits with them.",
     about: [
-      "Lena drew this branch for a friend in the hospital, and mailed the first one herself.",
+      "A quiet branch for someone who needs to know you're near.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     isNew: true,
@@ -715,7 +715,7 @@ export const cards: Card[] = [
     ],
     description: "Morning light for anyone healing or starting over. Inside: an encouraging poem.",
     about: [
-      "Mae drew this sun the morning after a long winter.",
+      "Morning light after a long winter.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     isNew: true,
@@ -744,7 +744,7 @@ export const cards: Card[] = [
     ],
     description: "Morning light and two cups for the person across the table. Inside: a small, warm poem.",
     about: [
-      "Mae drew this one on the back of a café receipt.",
+      "Morning light over the table you share.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     isNew: true,
@@ -773,7 +773,7 @@ export const cards: Card[] = [
     ],
     description: "A sealed envelope for the words you've been holding back. Inside: the letter, finally sent.",
     about: [
-      "This is the letter Amara never mailed, the one that started her first heart.",
+      "A sealed envelope for the words you finally decided to send.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     isNew: true,
@@ -802,7 +802,7 @@ export const cards: Card[] = [
     ],
     description: "Two birds on one branch for a promise that keeps being made. Inside: an anniversary poem.",
     about: [
-      "Thomas drew these birds for his own wedding invitations.",
+      "Two birds on one branch, drawn for promises that keep being made.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 7,
@@ -830,7 +830,7 @@ export const cards: Card[] = [
     ],
     description: "One continuous line, two hearts. For weddings and engagements. Inside: a blessing poem.",
     about: [
-      "Amara drew both hearts without lifting the pen.",
+      "Both hearts are drawn without lifting the pen.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 19,
@@ -858,7 +858,7 @@ export const cards: Card[] = [
     ],
     description: "A moon and stars for a big step forward. Inside: a graduation poem.",
     about: [
-      "Priya drew this for her brother's graduation and the whole family asked for one.",
+      "A moon and stars for a big step forward.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 20,
@@ -886,7 +886,7 @@ export const cards: Card[] = [
     ],
     description: "A strong branch for the person who gave you roots. Inside: a poem for Mom.",
     about: [
-      "Mae drew this branch from the oak in her mother's yard.",
+      "A strong oak branch for the person who gave you roots.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 21,
@@ -914,7 +914,7 @@ export const cards: Card[] = [
     ],
     description: "An early sunrise for the steadiest person you know. Inside: a poem for Dad.",
     about: [
-      "Jonah drew this sunrise for his father, a baker.",
+      "An early sunrise for the steadiest person you know.",
       "Keep the poem as it is, or change any line before we print.",
     ],
     rank: 22,

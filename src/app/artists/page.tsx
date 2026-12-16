@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArtistPortrait } from "@/components/ArtistPortrait";
 import { CoverFor } from "@/components/CardCover";
 import { Underline } from "@/components/icons";
 import { PageShell } from "@/components/PageShell";
+import { SHOW_ARTISTS } from "@/lib/flags";
 import { cardsByArtist, getArtists, getCards, href, sortCards } from "@/lib/catalog";
 
-export const metadata: Metadata = {
-  title: "Our Artists",
-  description: "Every cover is drawn by hand, by a real person with a pen. Meet the artists behind Dynasty Letters.",
-};
+export function generateMetadata(): Metadata {
+  if (!SHOW_ARTISTS) return {};
+  return {
+    title: "Our Artists",
+    description: "Every cover is drawn by hand, by a real person with a pen. Meet the artists behind Dynasty Letters.",
+  };
+}
 
 const numberWords = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
 /** Our Artists (design/screens/Artists.dc.html) */
 export default function ArtistsPage() {
+  if (!SHOW_ARTISTS) notFound();
   const artists = getArtists();
   const total = getCards().length;
 

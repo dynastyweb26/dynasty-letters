@@ -12,8 +12,16 @@ import {
   type Recipient,
   type Tone,
 } from "./mock";
+import { SHOW_ARTISTS, STUDIO_CREDIT } from "./flags";
 
 export type { Artist, Card };
+
+/** Who a card is credited to. While artists are hidden, every card is the studio's. */
+export function creditOf(card: Card): { name: string; href: string | null } {
+  if (!SHOW_ARTISTS) return { name: STUDIO_CREDIT, href: null };
+  const a = getArtist(card.artistSlug);
+  return a ? { name: a.name, href: `/artists/${a.slug}` } : { name: STUDIO_CREDIT, href: null };
+}
 
 export const occasionLabels: Record<Occasion, string> = {
   "valentines-day": "Valentine's Day",
@@ -251,7 +259,7 @@ export function searchCards(q: string): Card[] {
   if (!words.length) return sortCards(cards, "featured");
   return sortCards(
     cards.filter((c) => {
-      const artist = getArtist(c.artistSlug)?.name ?? "";
+      const artist = SHOW_ARTISTS ? (getArtist(c.artistSlug)?.name ?? "") : "";
       const hay = [
         c.title,
         artist,

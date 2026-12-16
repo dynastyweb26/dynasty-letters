@@ -23,7 +23,8 @@ export type ProductData = {
   sizes: CardSize[];
   tags: { label: string; href: string }[];
   crumbs: { label: string; href: string }[];
-  artist: { name: string; href: string };
+  /** href is null while artists are hidden (studio credit, no link) */
+  artist: { name: string; href: string | null };
   stage: StageCard;
   promo: { arrivesBy: string; cutoffNote: string };
 };
@@ -241,7 +242,7 @@ export function ProductView({ data, mobilePairs }: { data: ProductData; mobilePa
             <div>
               <h1 className="m-0 font-serif text-[40px] font-semibold leading-[1.08]">{data.title}</h1>
               <div className="mt-1.5 text-sm text-muted">
-                {data.kind} · Hand-drawn by <Link href={data.artist.href}>{data.artist.name}</Link>
+                {data.kind} · Hand-drawn by <Credit artist={data.artist} />
               </div>
             </div>
             <div className="h-px bg-line" />
@@ -368,7 +369,7 @@ export function ProductView({ data, mobilePairs }: { data: ProductData; mobilePa
         </nav>
         <h1 className="mb-1 mt-1.5 font-serif text-[32px] font-semibold leading-[1.08]">{data.title}</h1>
         <div className="text-sm text-muted">
-          Hand-drawn by <Link href={data.artist.href}>{data.artist.name}</Link>
+          Hand-drawn by <Credit artist={data.artist} />
         </div>
 
         <div className="mt-3.5">
@@ -445,4 +446,8 @@ export function ProductView({ data, mobilePairs }: { data: ProductData; mobilePa
       </div>
     </>
   );
+}
+
+function Credit({ artist }: { artist: ProductData["artist"] }) {
+  return artist.href ? <Link href={artist.href}>{artist.name}</Link> : <>{artist.name}</>;
 }

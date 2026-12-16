@@ -1,3 +1,4 @@
+import { SHOW_ARTISTS } from "./flags";
 import type { Motif } from "./mock";
 
 export type NavLabel =
@@ -10,8 +11,7 @@ export type NavLabel =
   | "Custom Poem"
   | "Our Artists";
 
-/** Sub-nav items, in design order (Header.dc.html) */
-export const shopNav: { label: NavLabel; href: string }[] = [
+const allShopNav: { label: NavLabel; href: string }[] = [
   { label: "Best Sellers", href: "/c/best-sellers" },
   { label: "New", href: "/c/new" },
   { label: "Love", href: "/c/love" },
@@ -21,6 +21,12 @@ export const shopNav: { label: NavLabel; href: string }[] = [
   { label: "Custom Poem", href: "/custom-poem" },
   { label: "Our Artists", href: "/artists" },
 ];
+
+/** Sub-nav items, in design order (Header.dc.html). Artists hidden while SHOW_ARTISTS is off. */
+export const shopNav = allShopNav.filter((n) => SHOW_ARTISTS || n.label !== "Our Artists");
+
+const isArtistLink = (l: { href: string; label: string }) => l.href.startsWith("/artists") || /artist/i.test(l.label);
+const artistsFilter = (l: { href: string; label: string }) => SHOW_ARTISTS || !isArtistLink(l);
 
 export const valentinesHref = "/c/valentines-day";
 
@@ -91,8 +97,7 @@ export const megaMenuGroups: { title: string; slug: string; motif: Motif; links:
   },
 ];
 
-/** Footer columns (Footer.dc.html) */
-export const footerColumns: { title: string; links: { label: string; href: string }[] }[] = [
+const allFooterColumns: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Shop cards",
     links: [
@@ -134,8 +139,10 @@ export const footerColumns: { title: string; links: { label: string; href: strin
   },
 ];
 
-/** Mobile footer links (HomeMobile.dc.html) */
-export const mobileFooterLinks: { label: string; href: string }[] = [
+/** Footer columns (Footer.dc.html). Artist links hidden while SHOW_ARTISTS is off. */
+export const footerColumns = allFooterColumns.map((c) => ({ ...c, links: c.links.filter(artistsFilter) }));
+
+const allMobileFooterLinks: { label: string; href: string }[] = [
   { label: "Best Sellers", href: "/c/best-sellers" },
   { label: "Request a poem", href: "/custom-poem" },
   { label: "Shipping & delivery", href: "#" },
@@ -145,3 +152,6 @@ export const mobileFooterLinks: { label: string; href: string }[] = [
   { label: "Contact us", href: "#" },
   { label: "Privacy & terms", href: "#" },
 ];
+
+/** Mobile footer links (HomeMobile.dc.html). Artist links hidden while SHOW_ARTISTS is off. */
+export const mobileFooterLinks = allMobileFooterLinks.filter(artistsFilter);

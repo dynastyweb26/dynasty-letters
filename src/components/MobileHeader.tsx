@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { CartIcon, LockIcon, MenuIcon, SearchIcon } from "./icons";
+import { SHOW_ARTISTS } from "@/lib/flags";
 import { megaMenuGroups, shopNav, valentinesHref } from "@/lib/nav";
 
 /**
@@ -137,7 +138,7 @@ export function MobileHeader({
             </div>
           ))}
           <div className="flex gap-4 pt-3 text-[15px]">
-            <Link href="/artists">Our Artists</Link>
+            {SHOW_ARTISTS ? <Link href="/artists">Our Artists</Link> : null}
             <Link href="/custom-poem">Custom Poem</Link>
           </div>
         </nav>

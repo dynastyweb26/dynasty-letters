@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtistPortrait } from "@/components/ArtistPortrait";
 import { PageShell } from "@/components/PageShell";
+import { SHOW_ARTISTS } from "@/lib/flags";
 import { cardsByArtist, getArtist, getArtists, occasionLabels } from "@/lib/catalog";
 import { toFilterCard } from "@/lib/filters";
 import { ArtistCards } from "./ArtistCards";
@@ -13,12 +14,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/artists/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const a = getArtist(slug);
+  const a = SHOW_ARTISTS ? getArtist(slug) : undefined;
   return a ? { title: a.name, description: a.line } : {};
 }
 
 /** Artist profile (design/screens/ArtistProfile.dc.html). Average rating is left out until reviews exist. */
 export default async function ArtistPage({ params }: PageProps<"/artists/[slug]">) {
+  if (!SHOW_ARTISTS) notFound();
   const { slug } = await params;
   const artist = getArtist(slug);
   if (!artist) notFound();
