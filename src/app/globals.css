@@ -44,6 +44,18 @@
   --color-link-hover: #5e4813;
   --color-dot: #cfc5b2; /* carousel dots */
 
+  /* Type sizes keep the browser's normal line height, like the design boards.
+     Where a board sets a line height, components set it explicitly (leading-*). */
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+  --text-lg--line-height: normal;
+  --text-xl--line-height: normal;
+  --text-2xl--line-height: normal;
+  --text-3xl--line-height: normal;
+  --text-4xl--line-height: normal;
+  --text-5xl--line-height: normal;
+
   /* Fonts: headings / body + UI + step numbers / To-From + poem previews only */
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -62,6 +74,10 @@
 }
 
 @layer base {
+  html {
+    line-height: normal;
+  }
+
   body {
     background-color: var(--background);
     background-image: var(--paper-grain);
@@ -79,8 +95,10 @@
     font-weight: 600;
   }
 
+  /* Links keep the browser underline, like the design boards. Nav-style links opt out with no-underline. */
   a {
     color: var(--color-link);
+    text-decoration-line: underline;
   }
   a:hover {
     color: var(--color-link-hover);
