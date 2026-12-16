@@ -81,21 +81,26 @@ export function OpenCardSpread({
   from = "",
   insideLine,
   artistName,
+  single = false,
 }: {
   lines: string[];
   to?: string;
   from?: string;
   insideLine: string;
   artistName: string;
+  /** Mobile: only the right-hand poem page, 78% wide (Spread `single`) */
+  single?: boolean;
 }) {
   return (
     <div className="w-full font-sans text-ink" style={{ containerType: "inline-size" }}>
       {/* cqw here resolves against this outer container */}
       <div className="flex justify-center" style={{ perspective: "220cqw", padding: "2cqw 0 4cqw" }}>
-        <div className="w-[46%]" style={{ transform: "rotateY(18deg)", transformOrigin: "right center", boxShadow: "-2.6cqw 3.6cqw 5.6cqw rgba(43,42,46,0.2)" }}>
-          <InsideCoverPanel line={insideLine} artistName={artistName} />
-        </div>
-        <div className="w-[46%]" style={{ boxShadow: "2cqw 3.6cqw 5.6cqw rgba(43,42,46,0.18)" }}>
+        {!single ? (
+          <div className="w-[46%]" style={{ transform: "rotateY(18deg)", transformOrigin: "right center", boxShadow: "-2.6cqw 3.6cqw 5.6cqw rgba(43,42,46,0.2)" }}>
+            <InsideCoverPanel line={insideLine} artistName={artistName} />
+          </div>
+        ) : null}
+        <div className={single ? "w-[78%]" : "w-[46%]"} style={{ boxShadow: "2cqw 3.6cqw 5.6cqw rgba(43,42,46,0.18)" }}>
           <PoemPanel lines={lines} to={to} from={from} />
         </div>
       </div>

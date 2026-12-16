@@ -74,7 +74,10 @@ export default async function ProductPage({ params }: PageProps<"/cards/[slug]">
     crumbs: [
       { label: "Home", href: "/" },
       { label: feeling, href: href.category(card.feeling) },
-      { label: occasionLabels[card.occasions[0]], href: href.category(card.occasions[0]) },
+      // Love cards with a romantic tone sit under Love › Romantic (Product board)
+      card.feeling === "love" && card.tones.includes("romantic")
+        ? { label: "Romantic", href: href.category("romantic") }
+        : { label: occasionLabels[card.occasions[0]], href: href.category(card.occasions[0]) },
     ],
     artist: credit,
     stage: {

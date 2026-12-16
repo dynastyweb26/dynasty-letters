@@ -373,7 +373,7 @@ export function ProductView({ data, mobilePairs }: { data: ProductData; mobilePa
         </div>
 
         <div className="mt-3.5">
-          <CardStage card={data.stage} artistName={data.artist.name} lines={lines} to={to} from={from} showHint={false} />
+          <CardStage card={data.stage} artistName={data.artist.name} lines={lines} to={to} from={from} showHint={false} single />
         </div>
 
         <div className="mt-[18px] flex items-start gap-0.5 leading-none">
