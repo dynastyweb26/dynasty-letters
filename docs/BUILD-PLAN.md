@@ -31,7 +31,9 @@ Set up the project:
 3. Put the design tokens from CLAUDE.md into the Tailwind theme (colors, radius, fonts) and globals.css. Add the paper-grain background as a subtle CSS texture on the ivory page.
 4. Add the hand-drawn SVG filter (feTurbulence + feDisplacementMap, low scale) as a reusable <RoughFilter/> and a .rough-border utility. Never apply it to text, prices, buttons or form fields.
 5. Add .env.example with every env var we will need (Supabase, Stripe, Resend, site URL). No real values.
-6. Commit each step separately. Then I'll connect the repo to Vercel.
+6. Wire the app icons from public/brand/icons (favicon, icon, apple-icon) and set the site title "Dynasty Letters | Words of Life" and description from docs/BRAND.md.
+7. Add a .gitignore for Next.js (node_modules, .next, .env*, except .env.example).
+8. Commit each step separately. Then I'll connect the repo to Vercel.
 ```
 
 ## Phase 1 — Shared components and browse pages (mock data)
@@ -39,7 +41,7 @@ Set up the project:
 ```
 Read CLAUDE.md and design/README.md first.
 
-Build these to match design/screens exactly, using mock data in src/lib/mock.ts (6 artists, 24 cards with titles, prices, occasions, tones, cover colors, poems):
+Build these to match design/screens exactly, using mock data in src/lib/mock.ts (6 artists, 24 cards with titles, prices, occasions, tones, cover colors, poems). The first 5 cards are the real ones in docs/BRAND.md, using the photos in public/cards. The rest are placeholders. The header logo is public/brand/crest.png plus the wordmark, not the design's round placeholder mark:
 1. Components: SiteHeader, CardsMegaMenu, MobileHeader, SiteFooter, CardCover, ProductTile, CardStage (closed + open, CSS hinge animation on load and tap, respects prefers-reduced-motion), OpenCardSpread, ArtistPortrait.
 2. Pages: / (Main + HomeMobile), /c/[occasion] and /search (Category, filters and sort work on mock data), /cards/[slug] (Product + ProductMobile), /artists, /artists/[slug].
 3. The poem shows as real text inside the card and under it, never baked into an image.

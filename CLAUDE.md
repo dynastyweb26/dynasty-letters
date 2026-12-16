@@ -48,3 +48,6 @@ Premium greeting card store. Every card has a hand-drawn cover and an original p
 - `design/README.md` — screen → route → component map
 - `design/references/` — competitor screenshots the design was based on
 - `docs/BUILD-PLAN.md` — phases and the prompt for each
+- `docs/BRAND.md` — logo usage, mission statement, the real card list
+- `public/brand/` — real logo files and app icons. The round gold mark in the design header is a placeholder: use `public/brand/crest.png`.
+- `public/cards/` — photos of the real cards (used as "In hand" images and tiles until flat covers exist)
