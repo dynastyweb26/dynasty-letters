@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardCover } from "./CardCover";
 import { HeartIcon } from "./icons";
 import { InsideCoverPanel, PoemPanel } from "./OpenCardSpread";
@@ -12,9 +12,9 @@ import type { Motif } from "@/lib/mock";
  *
  * Closed: the cover on the stage with "Open the card". Open: the cover swings open on
  * its left hinge (CSS 3D, no WebGL) and shows the inside spread with the poem and
- * To / From. On load the cover peeks open once. Tap "Open the card" or the Inside
- * thumbnail to open, Front or "Close the card" to close.
- * prefers-reduced-motion: no peek, no swing, the states switch instantly.
+ * To / From. With autoOpen, the card opens by itself about 1 second after load.
+ * Tapping the card toggles open and closed (so do the buttons and thumbnails).
+ * prefers-reduced-motion: the card starts open and nothing animates.
  */
 
 export type StageCard = {
@@ -44,6 +44,7 @@ export function CardStage({
   to,
   from,
   showHint = true,
+  autoOpen = true,
 }: {
   card: StageCard;
   artistName: string;
@@ -51,6 +52,7 @@ export function CardStage({
   to: string;
   from: string;
   showHint?: boolean;
+  autoOpen?: boolean;
 }) {
   const [view, setView] = useState<View>("front");
   const [touched, setTouched] = useState(false);
@@ -62,6 +64,15 @@ export function CardStage({
     setView(v);
   };
 
+  // Open by itself ~1s after load, unless the visitor already chose a view.
+  // Reduced motion: open right away (transitions are off, so it just appears open).
+  useEffect(() => {
+    if (!autoOpen || touched) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = window.setTimeout(() => setView((v) => (v === "front" ? "inside" : v)), reduce ? 0 : 1000);
+    return () => window.clearTimeout(t);
+  }, [autoOpen, touched]);
+
   return (
     <div className="flex w-full flex-col gap-3.5 font-sans text-ink">
       <div
@@ -71,7 +82,8 @@ export function CardStage({
         {/* Front + Inside: the card as a book */}
         <div className="h-full w-full place-items-center" style={{ perspective: "1800px", display: book ? "grid" : "none" }}>
           <div
-            className="relative w-[58%] motion-reduce:!transition-none"
+            className="relative w-[58%] cursor-pointer motion-reduce:!transition-none"
+            onClick={() => pick(open ? "front" : "inside")}
             style={{
               transformStyle: "preserve-3d",
               transformOrigin: "left center",
@@ -81,7 +93,7 @@ export function CardStage({
           >
             {/* Poem page, under the cover */}
             <div
-              className="absolute inset-0"
+              className="absolute inset-0 motion-reduce:!transition-none"
               style={{ boxShadow: open ? "14px 26px 40px rgba(43,42,46,0.18)" : "none", transition: "box-shadow 900ms" }}
               aria-hidden={!open}
             >
@@ -90,9 +102,7 @@ export function CardStage({
 
             {/* Cover leaf: front face + inside-of-cover face, hinged on the left */}
             <div
-              className={`relative motion-reduce:!transition-none ${
-                !touched ? "motion-safe:animate-[card-peek_1.8s_ease-in-out_0.7s_1]" : ""
-              }`}
+              className="relative motion-reduce:!transition-none"
               style={{
                 transformStyle: "preserve-3d",
                 transformOrigin: "left center",

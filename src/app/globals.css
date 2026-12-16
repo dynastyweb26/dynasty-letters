@@ -166,15 +166,3 @@
     filter: none;
   }
 }
-
-/* Card stage: the cover peeks open once on load to show it opens (CardStage) */
-@keyframes card-peek {
-  0%,
-  100% {
-    transform: rotateY(0deg);
-  }
-  45%,
-  60% {
-    transform: rotateY(-38deg);
-  }
-}
