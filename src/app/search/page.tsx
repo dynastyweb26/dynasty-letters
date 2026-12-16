@@ -24,7 +24,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
   const occ = Array.isArray(sp.occasion) ? sp.occasion[0] : sp.occasion;
   const cat = occ ? getCategory(occ) : undefined;
 
-  let cards = searchCards(q);
+  let cards = await searchCards(q);
   if (cat) cards = cards.filter(cat.match);
 
   const title = q ? `Results for “${q}”` : cat ? cat.title : "All Cards";

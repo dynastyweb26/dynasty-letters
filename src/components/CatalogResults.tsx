@@ -114,7 +114,7 @@ export function CatalogResults({
     const by = {
       featured: (a: FilterCard, b: FilterCard) => Number(b.real) - Number(a.real) || a.rank - b.rank,
       best: (a: FilterCard, b: FilterCard) => a.rank - b.rank,
-      new: (a: FilterCard, b: FilterCard) => b.added - a.added,
+      new: (a: FilterCard, b: FilterCard) => Number(!!b.isNew) - Number(!!a.isNew) || b.added - a.added || a.rank - b.rank,
       "price-asc": (a: FilterCard, b: FilterCard) => a.priceCents - b.priceCents || a.rank - b.rank,
       "price-desc": (a: FilterCard, b: FilterCard) => b.priceCents - a.priceCents || a.rank - b.rank,
     }[sort];

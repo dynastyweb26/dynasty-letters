@@ -57,11 +57,14 @@ const boxes: { title: string; more: string; moreHref: string; items: Q[] }[] = [
 
 const linkUnderline = "font-semibold underline underline-offset-[3px]";
 
-export default function Home() {
-  const best = bestSellers(6, (c) => c.feeling === "love");
-  const bestAll = bestSellers(6);
-  const fresh = newArrivals(6);
-  const allTiles = toTiles(getCards());
+export default async function Home() {
+  const [best, bestAll, fresh, all] = await Promise.all([
+    bestSellers(6, (c) => c.feeling === "love"),
+    bestSellers(6),
+    newArrivals(6),
+    getCards(),
+  ]);
+  const allTiles = toTiles(all);
 
   return (
     <PageShell mobileHeader="home">
@@ -352,7 +355,7 @@ function HeroCardsTile({
   title: [string, string];
   cta: string;
   href: string;
-  cards: ReturnType<typeof bestSellers>;
+  cards: Awaited<ReturnType<typeof bestSellers>>;
   circled?: boolean;
 }) {
   return (

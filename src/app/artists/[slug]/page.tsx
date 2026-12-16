@@ -25,7 +25,7 @@ export default async function ArtistPage({ params }: PageProps<"/artists/[slug]"
   const artist = getArtist(slug);
   if (!artist) notFound();
 
-  const cards = cardsByArtist(artist.slug);
+  const cards = await cardsByArtist(artist.slug);
   const firstName = artist.name.split(" ")[0];
 
   // Chips: the artist's most common occasions

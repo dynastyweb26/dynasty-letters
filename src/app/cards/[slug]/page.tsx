@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/PageShell";
 import { ProductTile } from "@/components/ProductTile";
 import {
-  artistOf,
   cardsByArtist,
   creditOf,
   feelingLabels,
+  getArtist,
   getCard,
   getCards,
   href,
@@ -23,13 +23,13 @@ import { toTile, toTiles } from "@/lib/tiles";
 import { PairsWellWith } from "./PairsWellWith";
 import { ProductView, type ProductData } from "./ProductView";
 
-export function generateStaticParams() {
-  return getCards().map((c) => ({ slug: c.slug }));
+export async function generateStaticParams() {
+  return (await getCards()).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/cards/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const card = getCard(slug);
+  const card = await getCard(slug);
   if (!card) return {};
   return {
     title: card.title,
@@ -49,15 +49,16 @@ function navFor(card: Card): NavLabel | undefined {
 
 export default async function ProductPage({ params }: PageProps<"/cards/[slug]">) {
   const { slug } = await params;
-  const card = getCard(slug);
+  const card = await getCard(slug);
   if (!card) notFound();
 
-  const artist = artistOf(card);
+  // Artist block only when artists are shown; otherwise the studio credit is used
+  const artist = SHOW_ARTISTS ? getArtist(card.artistSlug) : undefined;
   const credit = creditOf(card);
   const feeling = feelingLabels[card.feeling];
-  const related = relatedCards(card, 6);
-  const artistCount = cardsByArtist(artist.slug).length;
-  const firstName = artist.name.split(" ")[0];
+  const related = await relatedCards(card, 6);
+  const artistCount = artist ? (await cardsByArtist(artist.slug)).length : 0;
+  const firstName = artist?.name.split(" ")[0] ?? "";
 
   const data: ProductData = {
     slug: card.slug,
@@ -115,7 +116,7 @@ export default async function ProductPage({ params }: PageProps<"/cards/[slug]">
                 {p}
               </p>
             ))}
-            {SHOW_ARTISTS ? (
+            {artist ? (
             <div className="mt-[18px] flex items-center gap-3 border-t border-line pt-4">
               <span className="grid h-12 w-12 place-items-center rounded-full bg-note font-serif text-xl font-semibold">{artist.initials}</span>
               <span className="text-sm leading-[1.4]">

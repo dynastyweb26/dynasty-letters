@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { CoverFor } from "./CardCover";
 import { HeartIcon, PenIcon } from "./icons";
-import { formatPrice, href, type Card } from "@/lib/catalog";
+import type { Card } from "@/lib/mock";
+import { formatPrice, href } from "@/lib/format";
 
 export type TileCard = Pick<
   Card,

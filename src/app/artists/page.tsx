@@ -6,7 +6,7 @@ import { CoverFor } from "@/components/CardCover";
 import { Underline } from "@/components/icons";
 import { PageShell } from "@/components/PageShell";
 import { SHOW_ARTISTS } from "@/lib/flags";
-import { cardsByArtist, getArtists, getCards, href, sortCards } from "@/lib/catalog";
+import { getArtists, getCards, href, sortCards } from "@/lib/catalog";
 
 export function generateMetadata(): Metadata {
   if (!SHOW_ARTISTS) return {};
@@ -19,10 +19,11 @@ export function generateMetadata(): Metadata {
 const numberWords = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
 /** Our Artists (design/screens/Artists.dc.html) */
-export default function ArtistsPage() {
+export default async function ArtistsPage() {
   if (!SHOW_ARTISTS) notFound();
   const artists = getArtists();
-  const total = getCards().length;
+  const all = await getCards();
+  const total = all.length;
 
   return (
     <PageShell active="Our Artists">
@@ -49,7 +50,7 @@ export default function ArtistsPage() {
 
         <div className="mt-7 grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(380px, 100%), 1fr))" }}>
           {artists.map((a) => {
-            const cards = cardsByArtist(a.slug);
+            const cards = all.filter((c) => c.artistSlug === a.slug);
             const covers = sortCards(cards, "best").slice(0, 3);
             return (
               <article key={a.slug} className="flex flex-col gap-4 rounded-brand border border-line bg-white p-[22px]">

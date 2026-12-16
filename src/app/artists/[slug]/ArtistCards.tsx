@@ -17,7 +17,7 @@ export function ArtistCards({ firstName, cards, chips }: { firstName: string; ca
   const list = useMemo(() => {
     const out = cards.filter((c) => chip === "all" || c.occasions.includes(chip));
     return out.sort(
-      sort === "best" ? (a, b) => a.rank - b.rank : sort === "new" ? (a, b) => b.added - a.added : (a, b) => a.priceCents - b.priceCents,
+      sort === "best" ? (a, b) => a.rank - b.rank : sort === "new" ? (a, b) => Number(!!b.isNew) - Number(!!a.isNew) || b.added - a.added : (a, b) => a.priceCents - b.priceCents,
     );
   }, [cards, chip, sort]);
 

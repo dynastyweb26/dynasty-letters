@@ -1,10 +1,11 @@
 /**
- * Catalog queries over the Phase 1 mock data. Phase 2 swaps the bodies for Supabase
- * queries and keeps these signatures.
+ * Catalog queries. Cards come from Supabase (dl_products) through loadCards(), which is
+ * cached; everything here filters and sorts that list. Labels, categories and sorting
+ * are code. Artists still come from mock.ts while they are hidden (SHOW_ARTISTS).
  */
+import { loadCards } from "./catalog-source";
 import {
   artists,
-  cards,
   type Artist,
   type Card,
   type Feeling,
@@ -131,7 +132,7 @@ const categoryList: Category[] = [
     slug: "new",
     name: "New",
     title: "New Arrivals",
-    match: (c) => !!c.isNew || c.added >= 20,
+    match: (c) => !!c.isNew,
     sort: "new",
   },
   ...(Object.keys(feelingLabels) as Feeling[]).map((f) => ({
@@ -192,23 +193,18 @@ export function categoryTrail(cat: Category): Category[] {
   return trail;
 }
 
-export const href = {
-  category: (slug: string) => `/c/${slug}`,
-  card: (slug: string) => `/cards/${slug}`,
-  artist: (slug: string) => `/artists/${slug}`,
-  search: (q: string) => `/search?q=${encodeURIComponent(q)}`,
-};
+export { href, formatPrice, splitPrice } from "./format";
 
 // ---------------------------------------------------------------------------
 // Cards and artists
 // ---------------------------------------------------------------------------
 
-export function getCards(): Card[] {
-  return cards;
+export async function getCards(): Promise<Card[]> {
+  return loadCards();
 }
 
-export function getCard(slug: string): Card | undefined {
-  return cards.find((c) => c.slug === slug);
+export async function getCard(slug: string): Promise<Card | undefined> {
+  return (await loadCards()).find((c) => c.slug === slug);
 }
 
 export function getArtists(): Artist[] {
@@ -219,33 +215,27 @@ export function getArtist(slug: string): Artist | undefined {
   return artists.find((a) => a.slug === slug);
 }
 
-export function artistOf(card: Card): Artist {
-  const a = getArtist(card.artistSlug);
-  if (!a) throw new Error(`Unknown artist ${card.artistSlug}`);
-  return a;
+export async function cardsByArtist(slug: string): Promise<Card[]> {
+  return (await loadCards()).filter((c) => c.artistSlug === slug);
 }
 
-export function cardsByArtist(slug: string): Card[] {
-  return cards.filter((c) => c.artistSlug === slug);
-}
-
-export function cardsInCategory(slug: string): Card[] {
+export async function cardsInCategory(slug: string): Promise<Card[]> {
   const cat = getCategory(slug);
-  return cat ? sortCards(cards.filter(cat.match), cat.sort ?? "featured") : [];
+  return cat ? sortCards((await loadCards()).filter(cat.match), cat.sort ?? "featured") : [];
 }
 
-export function bestSellers(n = 6, filter: (c: Card) => boolean = () => true): Card[] {
-  return sortCards(cards.filter(filter), "best").slice(0, n);
+export async function bestSellers(n = 6, filter: (c: Card) => boolean = () => true): Promise<Card[]> {
+  return sortCards((await loadCards()).filter(filter), "best").slice(0, n);
 }
 
-export function newArrivals(n = 6): Card[] {
-  return sortCards(cards, "new").slice(0, n);
+export async function newArrivals(n = 6): Promise<Card[]> {
+  return sortCards(await loadCards(), "new").slice(0, n);
 }
 
 /** Cards that share an occasion or feeling with this one, best sellers first */
-export function relatedCards(card: Card, n = 6): Card[] {
+export async function relatedCards(card: Card, n = 6): Promise<Card[]> {
   return sortCards(
-    cards.filter(
+    (await loadCards()).filter(
       (c) =>
         c.slug !== card.slug &&
         (c.feeling === card.feeling || c.occasions.some((o) => card.occasions.includes(o))),
@@ -254,7 +244,8 @@ export function relatedCards(card: Card, n = 6): Card[] {
   ).slice(0, n);
 }
 
-export function searchCards(q: string): Card[] {
+export async function searchCards(q: string): Promise<Card[]> {
+  const cards = await loadCards();
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return sortCards(cards, "featured");
   return sortCards(
@@ -302,7 +293,8 @@ export function sortCards(list: Card[], key: SortKey): Card[] {
     case "best":
       return out.sort((a, b) => a.rank - b.rank);
     case "new":
-      return out.sort((a, b) => b.added - a.added);
+      // New badge first, then most recently added, then best sellers
+      return out.sort((a, b) => Number(!!b.isNew) - Number(!!a.isNew) || b.added - a.added || a.rank - b.rank);
     case "price-asc":
       return out.sort((a, b) => basePrice(a) - basePrice(b) || a.rank - b.rank);
     case "price-desc":
@@ -315,11 +307,3 @@ export function sortCards(list: Card[], key: SortKey): Card[] {
   }
 }
 
-export function formatPrice(cents: number): string {
-  return `$${(cents / 100).toFixed(2)}`;
-}
-
-export function splitPrice(cents: number): { whole: string; cents: string } {
-  const [whole, c] = (cents / 100).toFixed(2).split(".");
-  return { whole, cents: c };
-}

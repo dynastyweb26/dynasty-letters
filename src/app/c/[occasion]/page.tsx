@@ -53,7 +53,7 @@ export default async function CategoryPage({ params }: PageProps<"/c/[occasion]"
         key={cat.slug}
         title={cat.title}
         crumbs={crumbs}
-        cards={getCards().filter(cat.match).map(toFilterCard)}
+        cards={(await getCards()).filter(cat.match).map(toFilterCard)}
         labels={filterLabels}
         defaultSort={cat.sort}
       />
