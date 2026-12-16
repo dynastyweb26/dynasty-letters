@@ -84,3 +84,30 @@ h4 {
   color: var(--color-ivory);
   border-radius: var(--radius-brand);
 }
+
+/*
+ * Hand-drawn border. Needs <RoughFilter/> in the layout (already there).
+ * The wobble lives on a ::before layer, so the element's own text never warps.
+ * Decoration only: promo tiles, headings, bubbles, empty states.
+ * Never on prices, buttons, form fields, cart, checkout or order status.
+ * Optional: --rough-color, --rough-width.
+ */
+@utility rough-border {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--rough-width, 1.5px) solid var(--rough-color, var(--color-ink));
+    border-radius: var(--radius-brand);
+    filter: url(#dl-rough);
+    pointer-events: none;
+  }
+
+  /* Safety net: controls stay crisp even if the class is added by mistake. */
+  &:is(button, input, select, textarea, [role="button"])::before {
+    filter: none;
+  }
+}
