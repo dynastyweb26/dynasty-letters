@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shopping Cart · Dynasty Letters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+input[type=checkbox]{accent-color:#2B2A2E;width:18px;height:18px;margin:0}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background-color: #FAF6EE; background-image: radial-gradient(rgba(43,42,46,0.035) 0.6px, transparent 0.9px), radial-gradient(rgba(138,106,31,0.03) 0.6px, transparent 0.9px); background-size: 4px 4px, 7px 7px; background-position: 0 0, 2px 3px">
+  <dc-import name="Header" cart-count="{{count}}" hint-size="100%,141px"></dc-import>
+
+  <main style="max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; box-sizing: border-box">
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section aria-labelledby="cart-h" style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 22px 24px 10px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #E8E1D3; padding-bottom: 10px">
+          <h1 id="cart-h" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 600; margin: 0; line-height: 1">Shopping Cart</h1>
+          <span style="font-size: 13px; color: #6B6760">Price</span>
+        </div>
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+          <article style="display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid #E8E1D3">
+            <a href="Product.dc.html" aria-label="{{it.title}}" style="flex: none; display: grid; place-items: center; width: 140px; height: 170px; background: #F3ECDF; border-radius: 8px"><span style="display: block; width: 92px; box-shadow: 0 8px 16px rgba(43,42,46,0.18)"><dc-import name="Cover" motif="{{it.motif}}" word="{{it.word}}" tint="{{it.tint}}" hint-size="100%,128px"></dc-import></span></a>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+              <div style="display: flex; justify-content: space-between; gap: 16px">
+                <a href="Product.dc.html" style="font-size: 18px; font-weight: 500; color: #1F1E22; text-decoration: none">{{it.title}}</a>
+                <span style="font-size: 18px; font-weight: 600; white-space: nowrap">{{it.lineTotal}}</span>
+              </div>
+              <div style="font-size: 13px; color: #6B6760">by {{it.artist}} · {{it.size}}</div>
+              <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.45; color: #1F1E22; margin-top: 2px">
+                <div>{{it.l1}}</div><div>{{it.l2}}</div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13px">
+                <span style="color: #6B6760">To <span style="font-family: Caveat, cursive; font-size: 18px; color: #1F1E22">{{it.to}}</span> · From <span style="font-family: Caveat, cursive; font-size: 18px; color: #1F1E22">{{it.from}}</span></span>
+                <a href="PoemEditor.dc.html" style="font-weight: 500">Edit poem</a>
+                <sc-if value="{{it.edited}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #6B6760; border: 1px solid #E8E1D3; border-radius: 999px; padding: 2px 8px">Your edited poem</span></sc-if>
+              </div>
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 2px; cursor: pointer; min-height: 28px"><input type="checkbox" checked="{{it.gift}}" onChange="{{it.toggleGift}}">This is a gift</label>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 4px; font-size: 13px">
+                <div style="display: inline-flex; align-items: center; height: 36px; border: 2px solid #C9A24B; border-radius: 999px; overflow: hidden">
+                  <button onClick="{{it.dec}}" aria-label="{{it.decLabel}}" style="width: 38px; height: 100%; border: 0; background: #FFFFFF; cursor: pointer; display: grid; place-items: center; padding: 0">
+                    <sc-if value="{{it.one}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1E22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 H20 M9 7 V4.5 H15 V7 M6.5 7 L7.5 20 H16.5 L17.5 7"></path></svg></sc-if>
+                    <sc-if value="{{it.many}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1E22" stroke-width="2.2" stroke-linecap="round"><path d="M5 12 H19"></path></svg></sc-if>
+                  </button>
+                  <span aria-live="polite" style="min-width: 28px; text-align: center; font-size: 15px; font-weight: 600">{{it.qty}}</span>
+                  <button onClick="{{it.inc}}" aria-label="Increase quantity" style="width: 38px; height: 100%; border: 0; background: #FFFFFF; cursor: pointer; display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1E22" stroke-width="2.2" stroke-linecap="round"><path d="M5 12 H19 M12 5 V19"></path></svg></button>
+                </div>
+                <span aria-hidden="true" style="color: #E8E1D3">|</span>
+                <button onClick="{{it.remove}}" style="border: 0; background: transparent; color: #8A6A1F; font-family: Inter, sans-serif; font-size: 13px; cursor: pointer; padding: 6px 0">Delete</button>
+                <span aria-hidden="true" style="color: #E8E1D3">|</span>
+                <button onClick="{{it.save}}" style="border: 0; background: transparent; color: #8A6A1F; font-family: Inter, sans-serif; font-size: 13px; cursor: pointer; padding: 6px 0">Save for later</button>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+        <div style="text-align: right; font-size: 18px; padding: 14px 0">Subtotal ({{count}} cards): <strong style="font-weight: 700">{{subtotal}}</strong></div>
+      </section>
+
+      <aside style="flex: 1 1 300px; max-width: 340px; min-width: 280px; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 18px">Subtotal ({{count}} cards): <strong style="font-weight: 700">{{subtotal}}</strong></div>
+          <div style="display: flex; justify-content: space-between; font-size: 14px">
+            <span>Shipping</span>
+            <sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><span><s style="color: #6B6760">$1.99</s> <strong style="font-weight: 700">FREE</strong></span></sc-if>
+            <sc-if value="{{notFree}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 600">$1.99</span></sc-if>
+          </div>
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 6px">{{shipMsg}}</div>
+            <div role="progressbar" aria-label="Free shipping progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="{{barNow}}" style="height: 8px; border-radius: 4px; background: #EFE8DA; overflow: hidden"><div style="height: 100%; width: {{barPct}}; background: #C9A24B"></div></div>
+          </div>
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; min-height: 28px"><input type="checkbox" checked="{{anyGift}}" readOnly>This order contains a gift</label>
+          <a href="Checkout.dc.html" style="display: grid; place-items: center; height: 46px; border-radius: 8px; background: #C9A24B; border: 1px solid #B48D35; color: #1F1E22; font-size: 15px; font-weight: 600; text-decoration: none">Proceed to checkout</a>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #6B6760"><span style="flex: 1; height: 1px; background: #E8E1D3"></span>or pay with<span style="flex: 1; height: 1px; background: #E8E1D3"></span></div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <button style="height: 44px; border-radius: 8px; border: 0; background: #1F1E22; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Apple Pay</button>
+            <button style="height: 44px; border-radius: 8px; border: 1px solid #1F1E22; background: #FFFFFF; color: #1F1E22; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Google Pay</button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6B6760; justify-content: center"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B6760" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8 10.5 V7.5 C8 5.3 9.8 3.5 12 3.5 C14.2 3.5 16 5.3 16 7.5 V10.5"></path></svg>Secure checkout</div>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 16px 20px; font-size: 13px; line-height: 1.5; color: #1F1E22">
+          <div style="font-weight: 600; margin-bottom: 4px">Valentine's delivery</div>
+          Order by <strong style="font-weight: 600">Tue, Feb 9</strong> for standard delivery by Fri, Feb 12.
+        </div>
+      </aside>
+    </div>
+
+    <section aria-labelledby="sfl-h" style="margin-top: 20px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 20px 24px">
+      <h2 id="sfl-h" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; margin: 0 0 4px">Saved for later ({{savedCount}} cards)</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-top: 14px">
+        <sc-for list="{{saved}}" as="sv" hint-placeholder-count="2">
+          <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+            <span style="display: grid; place-items: center; height: 180px; background: #F3ECDF; border-radius: 8px"><span style="display: block; width: 96px; box-shadow: 0 8px 16px rgba(43,42,46,0.18)"><dc-import name="Cover" motif="{{sv.motif}}" word="{{sv.word}}" tint="{{sv.tint}}" hint-size="100%,134px"></dc-import></span></span>
+            <span style="font-weight: 500">{{sv.title}}</span>
+            <span style="font-weight: 600">{{sv.price}}</span>
+            <button onClick="{{sv.move}}" style="height: 36px; border-radius: 8px; border: 1px solid #2B2A2E; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: #1F1E22; cursor: pointer">Move to cart</button>
+            <div style="display: flex; gap: 14px; font-size: 13px"><a href="#">Delete</a><a href="#">Compare</a></div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-labelledby="pw-h" style="margin-top: 20px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 20px 20px 24px">
+      <h2 id="pw-h" style="position: relative; display: inline-block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; margin: 0 0 18px">Pairs well with<svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -6px; width: 100%; height: 8px"><path d="M2 6 C20 3 38 7.5 56 4.6 C72 2.4 86 6 98 4" fill="none" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px">
+        <sc-for list="{{pairs}}" as="p" hint-placeholder-count="6"><dc-import name="Tile" item="{{p}}" hint-size="100%,440px"></dc-import></sc-for>
+      </div>
+    </section>
+  </main>
+  <dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2250}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      items: [
+        { id: 'a', title: 'Every Tomorrow With You', artist: 'Amara Okafor', price: 6.99, qty: 1, motif: 'heart', word: 'always', tint: '#FBF6EA', size: 'Standard 5 × 7', l1: "I don't need the stars explained,", l2: 'or every winding road made plain.', to: 'Jordan', from: 'Love always, Sam', gift: true, edited: true },
+        { id: 'b', title: 'Still My Favorite Hello', artist: 'Jonah Reyes', price: 6.49, qty: 1, motif: 'birds', word: 'hello', tint: '#F7F0EC', size: 'Standard 5 × 7', l1: "Of all the words I've learned to say,", l2: 'the best one starts the best of days:', to: 'Mom', from: 'Your favorite, Sam', gift: false, edited: false },
+        { id: 'c', title: 'Under the Same Moon', artist: 'Lena Marsh', price: 7.49, qty: 1, motif: 'moon', word: 'goodnight, love', tint: '#F3EEE6', size: 'Standard 5 × 7', l1: 'Wherever you are falling asleep,', l2: 'the same moon keeps its watch on you,', to: 'Ava', from: 'Sam', gift: false, edited: false }
+      ],
+      saved: [
+        { id: 's1', title: 'Fifty Years of Yes', artist: 'Priya Nand', price: 9.99, qty: 1, motif: 'heart', word: 'still you', tint: '#F7F0EC', size: 'Large 8 × 10', l1: 'Fifty years, and every one', l2: 'began and ended with a yes.', to: 'Mom and Dad', from: 'All of us', gift: false, edited: false },
+        { id: 's2', title: 'Thank You, Truly', artist: 'Mae Whitfield', price: 5.99, qty: 1, motif: 'branch', word: 'thank you', tint: '#F6EFE2', size: 'Standard 5 × 7', l1: 'For the small things no one saw,', l2: 'and the big ones you made look small,', to: 'Ms. Rivera', from: 'Sam', gift: false, edited: false }
+      ]
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const money = (n) => '$' + n.toFixed(2);
+    const count = s.items.reduce((a, i) => a + i.qty, 0);
+    const sub = s.items.reduce((a, i) => a + i.qty * i.price, 0);
+    const setItems = (fn) => this.setState({ items: fn(this.state.items) });
+    const need = Math.max(0, 3 - count);
+    return {
+      count: count, subtotal: money(sub), free: count >= 3, notFree: count < 3,
+      shipMsg: need === 0 ? "You've unlocked free shipping" : 'Add ' + need + ' more card' + (need > 1 ? 's' : '') + ' for free shipping',
+      barNow: Math.min(count, 3), barPct: Math.min(100, Math.round(count / 3 * 100)) + '%',
+      anyGift: s.items.some((i) => i.gift),
+      items: s.items.map((i) => ({
+        ...i, lineTotal: money(i.price * i.qty), one: i.qty === 1, many: i.qty > 1,
+        decLabel: i.qty === 1 ? 'Delete ' + i.title : 'Decrease quantity',
+        inc: () => setItems((xs) => xs.map((x) => x.id === i.id ? { ...x, qty: x.qty + 1 } : x)),
+        dec: () => setItems((xs) => i.qty === 1 ? xs.filter((x) => x.id !== i.id) : xs.map((x) => x.id === i.id ? { ...x, qty: x.qty - 1 } : x)),
+        remove: () => setItems((xs) => xs.filter((x) => x.id !== i.id)),
+        save: () => this.setState({ items: this.state.items.filter((x) => x.id !== i.id), saved: [i, ...this.state.saved] }),
+        toggleGift: () => setItems((xs) => xs.map((x) => x.id === i.id ? { ...x, gift: !x.gift } : x))
+      })),
+      savedCount: s.saved.length,
+      saved: s.saved.map((v) => ({ ...v, price: money(v.price),
+        move: () => this.setState({ saved: this.state.saved.filter((x) => x.id !== v.id), items: [...this.state.items, v] }) })),
+      pairs: [
+        { title: 'Sealed With Everything', artist: 'Amara Okafor', price: '$7.99', motif: 'seal', word: 'yours', tint: '#F6EFE2', rating: 4.7, reviews: '388' },
+        { title: "Just Because It's You", artist: 'Thomas Bell', price: '$5.99', motif: 'birds', word: 'just because', tint: '#FBF6EA', rating: 4.6, reviews: '210' },
+        { title: 'Two Coffees, One Table', artist: 'Mae Whitfield', price: '$6.49', motif: 'sun', word: 'good morning', tint: '#FBF6EA', rating: 4.8, reviews: '176', isNew: true },
+        { title: 'Still Choosing You', artist: 'Thomas Bell', price: '$8.49', motif: 'birds', word: 'still', tint: '#F6EFE2', rating: 4.9, reviews: '254' },
+        { title: 'My Favorite Kind of Quiet', artist: 'Priya Nand', price: '$6.49', motif: 'moon', word: 'us', tint: '#FBF6EA', rating: 4.7, reviews: '119' },
+        { title: 'The Long Way Home', artist: 'Lena Marsh', price: '$6.99', motif: 'branch', word: 'home', tint: '#F6EFE2', rating: 4.7, reviews: '143' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

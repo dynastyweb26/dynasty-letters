@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Amara Okafor · Dynasty Letters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background-color: #FAF6EE; background-image: radial-gradient(rgba(43,42,46,0.035) 0.6px, transparent 0.9px), radial-gradient(rgba(138,106,31,0.03) 0.6px, transparent 0.9px); background-size: 4px 4px, 7px 7px; background-position: 0 0, 2px 3px">
+  <dc-import name="Header" cart-count="{{ 0 }}" active="Our Artists" hint-size="100%,141px"></dc-import>
+  <main style="max-width: 1440px; margin: 0 auto; padding: 18px 24px 48px; box-sizing: border-box">
+    <nav aria-label="Breadcrumb" style="font-size: 13px; color: #6B6760; display: flex; gap: 8px"><a href="Main.dc.html">Home</a><span aria-hidden="true">›</span><a href="Artists.dc.html">Our Artists</a><span aria-hidden="true">›</span><span style="color: #1F1E22">Amara Okafor</span></nav>
+
+    <section aria-labelledby="ap-h" style="margin-top: 14px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+      <div style="width: 220px; flex: none">
+        <dc-import name="Portrait" variant="{{ 4 }}" bg="#F1E4C2" who="Amara Okafor" hint-size="100%,220px"></dc-import>
+      </div>
+      <div style="flex: 1 1 480px; min-width: 0">
+        <div style="font-size: 13px; color: #6B6760">Ink illustrator · Houston, TX</div>
+        <h1 id="ap-h" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; font-weight: 600; margin: 4px 0 0; line-height: 1.05">Amara Okafor</h1>
+        <div style="font-family: Caveat, cursive; font-size: 24px; color: #2B2A2E; margin-top: 8px; transform: rotate(-1deg); display: inline-block">"I draw every heart twice."</div>
+        <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; max-width: 680px">Amara started drawing in the margins of letters to her grandmother, who kept every one in a shoebox. She works with a 0.3 mm pen on cream paper, one drawing at a time, and always leaves the first outline showing underneath the second.</p>
+        <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; max-width: 680px">Her cards are for the people you'd write to by hand if you had the time: partners, parents, the friend who always picks up.</p>
+        <dl style="display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 20px 0 0; font-size: 14px">
+          <div><dt style="color: #6B6760; font-size: 12px">Cards</dt><dd style="margin: 2px 0 0; font-weight: 600; font-size: 18px">38</dd></div>
+          <div><dt style="color: #6B6760; font-size: 12px">Average rating</dt><dd style="margin: 2px 0 0; font-weight: 600; font-size: 18px">4.8 of 5</dd></div>
+          <div><dt style="color: #6B6760; font-size: 12px">With Dynasty Letters since</dt><dd style="margin: 2px 0 0; font-weight: 600; font-size: 18px">2025</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px">
+      <h2 style="position: relative; display: inline-block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 600; margin: 0">Cards by Amara <span style="font-family: Inter, sans-serif; font-size: 15px; font-weight: 400; color: #6B6760">38 results</span><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -6px; width: 170px; height: 8px"><path d="M2 6 C20 3 38 7.5 56 4.6 C72 2.4 86 6 98 4" fill="none" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></h2>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 14px">
+        <label for="ap-sort">Sort by</label>
+        <select id="ap-sort" style="height: 40px; border: 1px solid #D9CFBC; border-radius: 8px; background: #FFFFFF; padding: 0 12px; font-family: Inter, sans-serif; font-size: 14px; color: #1F1E22"><option>Best selling</option><option>Newest</option><option>Price: low to high</option></select>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button aria-pressed="{{c.on}}" style="height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">{{c.label}}</button></sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 24px; margin-top: 22px">
+      <sc-for list="{{cards}}" as="it" hint-placeholder-count="10"><dc-import name="Tile" item="{{it}}" hint-size="100%,460px"></dc-import></sc-for>
+    </div>
+    <div style="text-align: center; margin-top: 32px"><a href="#" style="display: inline-flex; align-items: center; height: 46px; padding: 0 26px; border-radius: 8px; border: 1px solid #2B2A2E; background: #FFFFFF; color: #1F1E22; font-size: 15px; font-weight: 600; text-decoration: none">Show more of Amara's cards</a></div>
+  </main>
+  <dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = (title, price, motif, word, tint, rating, reviews, isNew) => ({ title: title, artist: 'Amara Okafor', price: price, motif: motif, word: word, tint: tint, rating: rating, reviews: reviews, isNew: !!isNew });
+    return {
+      chips: ['All', 'Love', 'Anniversary', 'Just Because', 'Thank You'].map((l, i) => ({ label: l, on: i === 0, bg: i === 0 ? '#2B2A2E' : '#FFFFFF', fg: i === 0 ? '#FAF6EE' : '#1F1E22', border: i === 0 ? '#2B2A2E' : '#D9CFBC' })),
+      cards: [
+        t('Every Tomorrow With You', '$6.99', 'heart', 'always', '#FBF6EA', 4.8, '1,214'),
+        t('Sealed With Everything', '$7.99', 'seal', 'yours', '#F6EFE2', 4.7, '388'),
+        t('A Letter I Never Sent', '$7.49', 'seal', 'finally', '#F7F0EC', 4.9, '88', true),
+        t('Two Hearts, One Line', '$6.49', 'heart', 'together', '#F3EEE6', 4.8, '132'),
+        t('Morning Light For You', '$5.99', 'sun', 'good morning', '#FBF6EA', 4.7, '61'),
+        t('Where the Branches Meet', '$6.99', 'branch', 'always home', '#F6EFE2', 4.8, '77'),
+        t('Ten Years, Same Hello', '$8.49', 'birds', 'ten years', '#F7F0EC', 4.9, '45', true),
+        t('Thank You For Staying', '$5.99', 'branch', 'thank you', '#FBF6EA', 4.6, '39')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

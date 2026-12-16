@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product tile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div onMouseEnter="{{enter}}" onMouseLeave="{{leave}}" style="display: flex; flex-direction: column; gap: 6px; width: 100%; font-family: Inter, system-ui, sans-serif; color: #1F1E22">
+  <div style="position: relative; background: #F3ECDF; border-radius: 8px; padding: {{pad}}">
+    <sc-if value="{{showCover}}" hint-placeholder-val="{{ true }}">
+      <div style="box-shadow: 0 12px 24px rgba(43,42,46,0.16), 0 2px 5px rgba(43,42,46,0.12); transform: rotate(-0.6deg)">
+        <dc-import name="Cover" motif="{{item.motif}}" word="{{item.word}}" tint="{{item.tint}}" hint-size="100%,220px"></dc-import>
+      </div>
+    </sc-if>
+    <sc-if value="{{showInside}}" hint-placeholder-val="{{ false }}">
+      <div style="aspect-ratio: 0.93 / 1; overflow: hidden; background: #FFFDF8; box-shadow: 0 12px 24px rgba(43,42,46,0.16), 0 2px 5px rgba(43,42,46,0.12); padding: 10px 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 1px; font-family: Caveat, cursive; font-size: 16px; line-height: 1.15; color: #2B2A2E; text-align: center">
+        <sc-for list="{{item.lines}}" as="ln" hint-placeholder-count="4"><div>{{ln.t}}</div></sc-for>
+        <div style="font-family: Inter, sans-serif; font-size: 11px; color: #6B6760; margin-top: 8px">Poem continues inside</div>
+      </div>
+    </sc-if>
+    <button aria-label="Save to favorites" style="position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; border: 1px solid #E8E1D3; display: grid; place-items: center; cursor: pointer; padding: 0">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2A2E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 C6 16.5 3 13 3.2 9 C3.4 6 5.6 4 8.2 4.1 C10 4.2 11.3 5.3 12 6.8 C12.7 5.3 14.1 4.1 15.9 4.1 C18.6 4.1 20.8 6.1 20.8 9 C20.9 13 18 16.5 12 20.5 Z"></path></svg>
+    </button>
+    <sc-if value="{{item.isNew}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; top: 8px; left: 8px; width: 58px; height: 34px; display: grid; place-items: center; font-family: Caveat, cursive; font-size: 20px; font-weight: 600; color: #2B2A2E">
+        <svg aria-hidden="true" viewBox="0 0 60 34" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M8 20 C6 10 20 4 32 4.5 C46 5 56 10 54 19 C52 28 38 31 26 30 C14 29 6 25 9 15 C11 10 16 7 22 6" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        <span style="position: relative">New</span>
+      </div>
+    </sc-if>
+  </div>
+  <a href="Product.dc.html" style="font-size: 15px; font-weight: 500; line-height: 1.3; color: #1F1E22; text-decoration: none; margin-top: 4px">{{item.title}}</a>
+  <div style="font-size: 13px; color: #6B6760">by <a href="#" style="color: #8A6A1F">{{item.artist}}</a></div>
+  <sc-if value="{{full}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B6760">
+      <span style="display: flex; gap: 1px" aria-label="{{item.rating}} out of 5 stars">
+        <sc-for list="{{stars}}" as="s" hint-placeholder-count="5"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20"><path d="M10 1.8 L12.5 7 L18.2 7.8 L14.1 11.8 L15.1 17.4 L10 14.7 L4.9 17.4 L5.9 11.8 L1.8 7.8 L7.5 7 Z" fill="#C9A24B" stroke="#8A6A1F" stroke-width="0.6"></path></svg></sc-for>
+      </span>
+      <span>{{item.reviews}}</span>
+    </div>
+  </sc-if>
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+    <span style="font-size: 18px; font-weight: 600">{{item.price}}</span>
+    <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #1F1E22; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 999px; padding: 3px 9px">
+      <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L5 15 L16 4 C17 3 18.6 3 19.6 4 C20.6 5 20.6 6.6 19.6 7.6 L8.6 18.6 Z"></path><path d="M14 6 L18 10"></path></svg>
+      Poem inside
+    </span>
+  </div>
+  <sc-if value="{{full}}" hint-placeholder-val="{{ true }}">
+    <button style="margin-top: 4px; height: 40px; border-radius: 8px; border: 1px solid #B48D35; background: #C9A24B; color: #1F1E22; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Add to cart</button>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"item":{"editor":null},"compact":{"editor":"boolean","default":false},"$preview":{"width":260,"height":520}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { hover: false }; }
+  renderVals() {
+    const item = this.props.item ?? {
+      title: 'Every Tomorrow With You', artist: 'Amara Okafor', price: '$6.99', motif: 'heart', word: 'always', tint: '#FBF6EA',
+      rating: 4.8, reviews: '1,214', isNew: false, flipped: false,
+      lines: [{ t: "I don't need the stars explained," }, { t: 'or every winding road made plain.' }, { t: 'I only need your hand in mine,' }, { t: 'and one more morning, one more time.' }]
+    };
+    const inside = !!item.flipped || (this.state.hover && !!item.lines);
+    return {
+      item: item,
+      showInside: inside,
+      pad: inside ? '22px 7% 24px' : '22px 17% 24px',
+      showCover: !inside,
+      full: !(this.props.compact ?? false),
+      stars: [1, 2, 3, 4, 5],
+      enter: () => this.setState({ hover: true }),
+      leave: () => this.setState({ hover: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Secure checkout (mobile) · Dynasty Letters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+input:focus{outline:2px solid #8A6A1F;outline-offset:1px}
+input[type=radio]{accent-color:#2B2A2E;width:20px;height:20px;margin:0}
+</style>
+</helmet>
+<div style="width: 390px; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background-color: #FAF6EE; background-image: radial-gradient(rgba(43,42,46,0.035) 0.6px, transparent 0.9px); background-size: 4px 4px">
+  <dc-import name="MHeader" cart-count="{{ 3 }}" secure="{{ true }}" hint-size="100%,56px"></dc-import>
+  <div style="background: #FFFFFF; border-bottom: 1px solid #E8E1D3; text-align: center; font-size: 13px; padding: 4px 12px">Checking out as a guest. <a href="#" style="display: inline-block; padding: 10px 0; font-weight: 500">Sign in for faster checkout</a></div>
+
+  <button onClick="{{toggleSum}}" aria-expanded="{{sumOpen}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px; height: 54px; border: 0; border-bottom: 1px solid #E8E1D3; background: #F3EEE4; font-family: Inter, sans-serif; font-size: 15px; color: #1F1E22; cursor: pointer">
+    <span>Order total · 3 cards</span>
+    <span style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px">$22.70<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1E22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{chev}}"><path d="M6 9 L12 15 L18 9"></path></svg></span>
+  </button>
+  <sc-if value="{{sumOpen}}" hint-placeholder-val="{{ false }}">
+    <dl style="margin: 0; padding: 12px 16px; display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: 14px; background: #FFFFFF; border-bottom: 1px solid #E8E1D3">
+      <dt>Items (3 cards)</dt><dd style="margin: 0">$20.97</dd><dt>Shipping</dt><dd style="margin: 0">FREE</dd><dt>Estimated tax</dt><dd style="margin: 0">$1.73</dd>
+    </dl>
+  </sc-if>
+
+  <main style="padding: 14px 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <section aria-labelledby="m1" style="background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 14px 16px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h2 id="m1" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #C9A24B; display: grid; place-items: center"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F1E22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 17 L19 7"></path></svg></span>Delivery</h2>
+        <a href="#" style="font-size: 14px; font-weight: 500; padding: 12px 0">Change</a>
+      </div>
+      <div style="font-size: 14px; line-height: 1.5; margin-top: 2px"><strong style="font-weight: 600">Mailing to</strong> Jordan Ellis, 2418 Magnolia Ave, Austin, TX 78704</div>
+    </section>
+
+    <section aria-labelledby="m2" style="background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 14px 16px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h2 id="m2" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #C9A24B; display: grid; place-items: center"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F1E22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 17 L19 7"></path></svg></span>Gift options</h2>
+        <a href="#" style="font-size: 14px; font-weight: 500; padding: 12px 0">Change</a>
+      </div>
+      <div style="font-size: 14px; line-height: 1.5; margin-top: 2px">Price hidden · Arrive by Sat, Feb 13 · Envelope note added</div>
+    </section>
+
+    <section aria-labelledby="m3" style="background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 16px">
+      <h2 id="m3" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; margin: 0"><span style="display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #2B2A2E; font-family: Inter, sans-serif; font-size: 13px; font-weight: 700; vertical-align: 4px; margin-right: 8px">3</span>Payment</h2>
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+        <button style="height: 50px; border-radius: 8px; border: 0; background: #1F1E22; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600">Apple Pay</button>
+        <button style="height: 50px; border-radius: 8px; border: 1px solid #1F1E22; background: #FFFFFF; color: #1F1E22; font-family: Inter, sans-serif; font-size: 16px; font-weight: 600">Google Pay</button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #6B6760; margin: 14px 0 12px"><span style="flex: 1; height: 1px; background: #E8E1D3"></span>or pay with card<span style="flex: 1; height: 1px; background: #E8E1D3"></span></div>
+      <label for="mcc" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px">Card number</label>
+      <input id="mcc" type="text" inputmode="numeric" autocomplete="cc-number" value="{{card}}" onChange="{{onCard}}" aria-invalid="{{cardBad}}" aria-describedby="mcc-err" style="width: 100%; box-sizing: border-box; height: 48px; border: {{cardBorder}}; border-radius: 8px; padding: 0 12px; font-family: Inter, sans-serif; font-size: 16px; color: #1F1E22">
+      <sc-if value="{{cardBad}}" hint-placeholder-val="{{ true }}">
+        <div id="mcc-err" role="alert" style="display: flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; font-weight: 500; color: #9B2C3A"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9B2C3A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5 V13 M12 16.5 V16.6"></path></svg>Your card number is incomplete.</div>
+      </sc-if>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px">
+        <div><label for="mexp" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px">Expiration</label><input id="mexp" type="text" autocomplete="cc-exp" placeholder="MM / YY" style="width: 100%; box-sizing: border-box; height: 48px; border: 1px solid #CFC5B2; border-radius: 8px; padding: 0 12px; font-family: Inter, sans-serif; font-size: 16px"></div>
+        <div><label for="mcvc" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px">CVC</label><input id="mcvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123" style="width: 100%; box-sizing: border-box; height: 48px; border: 1px solid #CFC5B2; border-radius: 8px; padding: 0 12px; font-family: Inter, sans-serif; font-size: 16px"></div>
+      </div>
+      <div style="font-size: 12px; color: #6B6760; margin-top: 10px">Processed securely by Stripe.</div>
+      <a href="#" style="display: inline-block; font-size: 14px; font-weight: 500; padding: 12px 0 0">Add a promo code</a>
+    </section>
+
+    <section aria-labelledby="m4" style="background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 16px">
+      <h2 id="m4" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; margin: 0"><span style="display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #2B2A2E; font-family: Inter, sans-serif; font-size: 13px; font-weight: 700; vertical-align: 4px; margin-right: 8px">4</span>Review items</h2>
+      <div style="font-size: 16px; font-weight: 600; margin-top: 10px">Arriving by {{arrive}}</div>
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px">
+        <sc-for list="{{review}}" as="r" hint-placeholder-count="3">
+          <div style="display: flex; gap: 12px; align-items: center">
+            <span style="flex: none; display: grid; place-items: center; width: 60px; height: 74px; background: #F3ECDF; border-radius: 6px"><span style="display: block; width: 40px; box-shadow: 0 4px 8px rgba(43,42,46,0.18)"><dc-import name="Cover" motif="{{r.motif}}" word="{{r.word}}" tint="{{r.tint}}" hint-size="100%,56px"></dc-import></span></span>
+            <div style="min-width: 0; flex: 1">
+              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600"><span>{{r.title}}</span><span>{{r.price}}</span></div>
+              <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.35; margin-top: 2px">{{r.l1}}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <fieldset style="border: 0; padding: 0; margin: 14px 0 0">
+        <legend style="font-size: 14px; font-weight: 600; margin-bottom: 8px; padding: 0">Delivery speed</legend>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{speeds}}" as="sp" hint-placeholder-count="3">
+            <label style="display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 0 12px; border-radius: 8px; border: {{sp.border}}; font-size: 14px">
+              <input type="radio" name="mspeed" checked="{{sp.on}}" onChange="{{sp.pick}}">
+              <span><strong style="font-weight: 600">{{sp.date}}</strong> · {{sp.label}}</span>
+            </label>
+          </sc-for>
+        </div>
+      </fieldset>
+    </section>
+    <p style="margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: #6B6760">By placing your order, you agree to Dynasty Letters' <a href="#">terms of sale</a> and <a href="#">privacy notice</a>.</p>
+  </main>
+
+  <div style="position: sticky; bottom: 0; margin-top: 16px; background: #FFFFFF; border-top: 1px solid #E8E1D3; box-shadow: 0 -6px 18px rgba(43,42,46,0.08); padding: 12px 16px 16px">
+    <div style="display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 10px"><span>Order total</span><strong style="font-weight: 700">{{total}}</strong></div>
+    <a href="Confirmation.dc.html" style="display: grid; place-items: center; height: 52px; border-radius: 8px; background: #C9A24B; border: 1px solid #B48D35; color: #1F1E22; font-size: 16px; font-weight: 600; text-decoration: none">Place your order</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sumOpen: false, card: '4242 4242 4242', speed: 'std' }; }
+  renderVals() {
+    const s = this.state;
+    const bad = s.card.replace(/\D/g, '').length < 15;
+    const speeds = [
+      { id: 'std', date: 'Fri, Feb 12', label: 'FREE', cost: 0 },
+      { id: 'exp', date: 'Thu, Feb 11', label: '$4.99', cost: 4.99 },
+      { id: 'pri', date: 'Wed, Feb 10', label: '$9.99', cost: 9.99 }
+    ];
+    const sp = speeds.find((x) => x.id === s.speed);
+    return {
+      sumOpen: s.sumOpen, chev: s.sumOpen ? 'rotate(180deg)' : 'none', toggleSum: () => this.setState({ sumOpen: !this.state.sumOpen }),
+      card: s.card, onCard: (e) => this.setState({ card: e.target.value }), cardBad: bad, cardBorder: bad ? '2px solid #9B2C3A' : '1px solid #CFC5B2',
+      arrive: sp.date, total: '$' + (22.70 + sp.cost).toFixed(2),
+      speeds: speeds.map((x) => ({ ...x, on: x.id === s.speed, border: x.id === s.speed ? '2px solid #2B2A2E' : '1px solid #E8E1D3', pick: () => this.setState({ speed: x.id }) })),
+      review: [
+        { title: 'Every Tomorrow With You', price: '$6.99', motif: 'heart', word: 'always', tint: '#FBF6EA', l1: "I don't need the stars explained," },
+        { title: 'Still My Favorite Hello', price: '$6.49', motif: 'birds', word: 'hello', tint: '#F7F0EC', l1: "Of all the words I've learned to say," },
+        { title: 'Under the Same Moon', price: '$7.49', motif: 'moon', word: 'goodnight, love', tint: '#F3EEE6', l1: 'Wherever you are falling asleep,' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

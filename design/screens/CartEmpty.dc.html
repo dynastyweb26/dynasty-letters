@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your cart is empty · Dynasty Letters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background-color: #FAF6EE; background-image: radial-gradient(rgba(43,42,46,0.035) 0.6px, transparent 0.9px), radial-gradient(rgba(138,106,31,0.03) 0.6px, transparent 0.9px); background-size: 4px 4px, 7px 7px; background-position: 0 0, 2px 3px">
+  <dc-import name="Header" cart-count="{{ 0 }}" hint-size="100%,141px"></dc-import>
+  <main style="max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; box-sizing: border-box">
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section aria-labelledby="ec-h" style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 40px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 36px">
+        <svg aria-hidden="true" width="230" height="170" viewBox="0 0 230 170" style="flex: none"><g fill="none" stroke="#2B2A2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 52 C80 50 150 51 202 49 C203 80 202 118 203 146 C150 148 80 147 27 148 C26 118 27 80 28 52 Z" fill="#FFFDF8"></path><path d="M28 52 C60 76 90 98 115 112 C140 98 170 76 202 49"></path><path d="M27 148 C55 124 78 108 96 100 M203 146 C176 124 152 108 134 100" stroke-width="1"></path><circle cx="115" cy="112" r="14" fill="#C9A24B" fill-opacity="0.85" stroke="#8A6A1F"></circle><path d="M115 119 C109 115 107.5 111 110.5 108.7 C112.5 107.3 115 108.7 115 111 C115 108.7 117.5 107.3 119.5 108.7 C122.5 111 121 115 115 119 Z" stroke-width="1.1"></path><path d="M170 28 C178 18 192 16 200 22" stroke="#C9A24B"></path><path d="M186 10 V22 M180 16 H192" stroke="#C9A24B"></path><path d="M20 34 C30 30 40 32 46 38" stroke-width="1" stroke-dasharray="2 4"></path></g></svg>
+        <div style="flex: 1 1 300px">
+          <h1 id="ec-h" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 38px; font-weight: 600; margin: 0 0 8px; line-height: 1.1">Your cart is empty</h1>
+          <p style="margin: 0 0 6px; font-size: 15px; line-height: 1.6; color: #1F1E22">Somebody out there is waiting for the right words.</p>
+          <p style="margin: 0 0 20px; font-size: 14px; color: #6B6760">Valentine's Day is Sun, Feb 14. Order by Tue, Feb 9 for standard delivery.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <a href="Category.dc.html" style="display: inline-flex; align-items: center; height: 46px; padding: 0 24px; border-radius: 8px; background: #C9A24B; border: 1px solid #B48D35; color: #1F1E22; font-size: 15px; font-weight: 600; text-decoration: none">Shop love cards</a>
+            <a href="#" style="display: inline-flex; align-items: center; height: 46px; padding: 0 24px; border-radius: 8px; background: #FFFFFF; border: 1px solid #2B2A2E; color: #1F1E22; font-size: 15px; font-weight: 600; text-decoration: none">Sign in to see your saved cart</a>
+          </div>
+        </div>
+      </section>
+      <aside style="flex: 1 1 300px; max-width: 340px; min-width: 280px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-size: 18px">Subtotal (0 cards): <strong style="font-weight: 700">$0.00</strong></div>
+        <div style="font-size: 13px; color: #6B6760">Free shipping on 3 or more cards.</div>
+        <button disabled aria-disabled="true" style="height: 46px; border-radius: 8px; border: 1px solid #E8E1D3; background: #F1ECE2; color: #6B6760; font-family: Inter, sans-serif; font-size: 15px; font-weight: 600; cursor: not-allowed">Proceed to checkout</button>
+      </aside>
+    </div>
+
+    <section aria-labelledby="ec-sfl" style="margin-top: 20px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 20px 24px">
+      <h2 id="ec-sfl" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; margin: 0">Saved for later (2 cards)</h2>
+      <p style="margin: 6px 0 0; font-size: 14px; color: #6B6760">Fifty Years of Yes and Thank You, Truly are waiting. <a href="Cart.dc.html">Move them to your cart</a></p>
+    </section>
+
+    <section aria-labelledby="ec-bs" style="margin-top: 20px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 20px 20px 24px">
+      <h2 id="ec-bs" style="position: relative; display: inline-block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; margin: 0 0 18px">Best Sellers in Love Cards<svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -6px; width: 60%; height: 8px"><path d="M2 6 C20 3 38 7.5 56 4.6 C72 2.4 86 6 98 4" fill="none" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px">
+        <sc-for list="{{best}}" as="p" hint-placeholder-count="6"><dc-import name="Tile" item="{{p}}" hint-size="100%,440px"></dc-import></sc-for>
+      </div>
+    </section>
+  </main>
+  <dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      best: [
+        { title: 'Every Tomorrow With You', artist: 'Amara Okafor', price: '$6.99', motif: 'heart', word: 'always', tint: '#FBF6EA', rating: 4.8, reviews: '1,214' },
+        { title: 'Still My Favorite Hello', artist: 'Jonah Reyes', price: '$6.49', motif: 'birds', word: 'hello', tint: '#F7F0EC', rating: 4.9, reviews: '862' },
+        { title: 'Under the Same Moon', artist: 'Lena Marsh', price: '$7.49', motif: 'moon', word: 'goodnight, love', tint: '#F3EEE6', rating: 4.8, reviews: '540' },
+        { title: 'Sealed With Everything', artist: 'Amara Okafor', price: '$7.99', motif: 'seal', word: 'yours', tint: '#F6EFE2', rating: 4.7, reviews: '388' },
+        { title: 'Fifty Years of Yes', artist: 'Priya Nand', price: '$9.99', motif: 'heart', word: 'still you', tint: '#F7F0EC', rating: 5.0, reviews: '97' },
+        { title: "Just Because It's You", artist: 'Thomas Bell', price: '$5.99', motif: 'birds', word: 'just because', tint: '#FBF6EA', rating: 4.6, reviews: '210' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

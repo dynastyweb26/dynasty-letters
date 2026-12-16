@@ -1,0 +1,479 @@
+{
+  "v": 3,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-12-16T03:45:58.072Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "title": "Dynasty Letters storefront",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "browse",
+      "name": "Browse & product"
+    },
+    {
+      "id": "buy",
+      "name": "Cart, checkout & account"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 3650,
+      "title": "1 \u00b7 Homepage",
+      "expand": "fill",
+      "page": "browse"
+    },
+    "Category.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2450,
+      "title": "2 \u00b7 Category / search results",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "browse"
+    },
+    "Product.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 3400,
+      "title": "3 \u00b7 Product page",
+      "expand": "fill",
+      "is_interactive": true,
+      "page": "browse"
+    },
+    "StageClosed.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 560,
+      "h": 800,
+      "title": "3a \u00b7 Card stage, closed",
+      "is_interactive": true,
+      "page": "browse"
+    },
+    "StageOpen.dc.html": {
+      "x": 5200,
+      "y": 0,
+      "w": 980,
+      "h": 800,
+      "title": "3b \u00b7 Card stage, opened on left hinge",
+      "page": "browse"
+    },
+    "CartDrawer.dc.html": {
+      "x": 4560,
+      "y": 920,
+      "w": 1440,
+      "h": 1000,
+      "title": "4 \u00b7 Added-to-cart drawer",
+      "page": "browse"
+    },
+    "MegaMenu.dc.html": {
+      "x": 4560,
+      "y": 2040,
+      "w": 1440,
+      "h": 600,
+      "title": "Header \u00b7 Cards mega menu",
+      "page": "browse"
+    },
+    "HomeMobile.dc.html": {
+      "x": 0,
+      "y": 4050,
+      "w": 390,
+      "h": 3000,
+      "title": "1m \u00b7 Homepage, mobile",
+      "page": "browse"
+    },
+    "ProductMobile.dc.html": {
+      "x": 470,
+      "y": 4050,
+      "w": 390,
+      "h": 2420,
+      "title": "3m \u00b7 Product page, mobile",
+      "is_interactive": true,
+      "page": "browse"
+    },
+    "Header.dc.html": {
+      "x": 0,
+      "y": 7450,
+      "w": 1440,
+      "h": 150,
+      "title": "Header",
+      "page": "browse"
+    },
+    "Footer.dc.html": {
+      "x": 0,
+      "y": 7720,
+      "w": 1440,
+      "h": 400,
+      "title": "Footer",
+      "page": "browse"
+    },
+    "Cover.dc.html": {
+      "x": 1520,
+      "y": 7450,
+      "w": 250,
+      "h": 350,
+      "title": "Card cover",
+      "page": "browse"
+    },
+    "Tile.dc.html": {
+      "x": 1850,
+      "y": 7450,
+      "w": 260,
+      "h": 520,
+      "title": "Product tile",
+      "is_interactive": true,
+      "page": "browse"
+    },
+    "PoemEditor.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "title": "5 \u00b7 Poem editor (product page)",
+      "page": "buy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Preview.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1750,
+      "title": "6 \u00b7 Preview before cart",
+      "page": "buy",
+      "expand": "fill"
+    },
+    "Cart.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 2320,
+      "title": "7 \u00b7 Cart",
+      "page": "buy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CartEmpty.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1530,
+      "title": "7b \u00b7 Cart, empty",
+      "page": "buy",
+      "expand": "fill"
+    },
+    "Checkout.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 1950,
+      "title": "8 \u00b7 Checkout",
+      "page": "buy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Confirmation.dc.html": {
+      "x": 0,
+      "y": 2700,
+      "w": 1440,
+      "h": 1850,
+      "title": "9 \u00b7 Order confirmation (guest)",
+      "page": "buy",
+      "expand": "fill"
+    },
+    "Orders.dc.html": {
+      "x": 1520,
+      "y": 2700,
+      "w": 1440,
+      "h": 1820,
+      "title": "10 \u00b7 Your Orders",
+      "page": "buy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Tracking.dc.html": {
+      "x": 3040,
+      "y": 2700,
+      "w": 1440,
+      "h": 1420,
+      "title": "11 \u00b7 Order tracking",
+      "page": "buy",
+      "expand": "fill"
+    },
+    "Account.dc.html": {
+      "x": 4560,
+      "y": 2700,
+      "w": 1440,
+      "h": 1250,
+      "title": "12 \u00b7 Your Account",
+      "page": "buy",
+      "expand": "fill"
+    },
+    "RequestStep4.dc.html": {
+      "x": 0,
+      "y": 5100,
+      "w": 1440,
+      "h": 1000,
+      "title": "13a \u00b7 Custom poem request, step 4",
+      "page": "buy",
+      "expand": "fill"
+    },
+    "RequestDetails.dc.html": {
+      "x": 1520,
+      "y": 5100,
+      "w": 1440,
+      "h": 1000,
+      "title": "13b \u00b7 Custom poem request, your details",
+      "page": "buy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "RequestDone.dc.html": {
+      "x": 3040,
+      "y": 5100,
+      "w": 1440,
+      "h": 1000,
+      "title": "13c \u00b7 Custom poem request, sent",
+      "page": "buy",
+      "expand": "fill"
+    },
+    "CartMobile.dc.html": {
+      "x": 0,
+      "y": 6500,
+      "w": 390,
+      "h": 2200,
+      "title": "7m \u00b7 Cart, mobile",
+      "page": "buy",
+      "is_interactive": true
+    },
+    "CheckoutMobile.dc.html": {
+      "x": 470,
+      "y": 6500,
+      "w": 390,
+      "h": 1650,
+      "title": "8m \u00b7 Checkout, mobile",
+      "page": "buy",
+      "is_interactive": true
+    },
+    "Spread.dc.html": {
+      "x": 0,
+      "y": 9600,
+      "w": 720,
+      "h": 520,
+      "title": "Open card spread",
+      "page": "buy"
+    },
+    "MHeader.dc.html": {
+      "x": 800,
+      "y": 9600,
+      "w": 390,
+      "h": 90,
+      "title": "Mobile header",
+      "page": "buy"
+    },
+    "Artists.dc.html": {
+      "x": 6260,
+      "y": 0,
+      "w": 1440,
+      "h": 1700,
+      "title": "e \u00b7 Our Artists",
+      "page": "browse",
+      "expand": "fill"
+    },
+    "ArtistProfile.dc.html": {
+      "x": 7780,
+      "y": 0,
+      "w": 1440,
+      "h": 2250,
+      "title": "f \u00b7 Artist profile",
+      "page": "browse",
+      "expand": "fill"
+    },
+    "Portrait.dc.html": {
+      "x": 2190,
+      "y": 7450,
+      "w": 200,
+      "h": 200,
+      "title": "Artist portrait",
+      "page": "browse"
+    },
+    "SignIn.dc.html": {
+      "x": 0,
+      "y": 10600,
+      "w": 1440,
+      "h": 900,
+      "title": "a \u00b7 Sign in, step 1 (email)",
+      "page": "buy",
+      "expand": "fill"
+    },
+    "SignInCode.dc.html": {
+      "x": 1520,
+      "y": 10600,
+      "w": 1440,
+      "h": 900,
+      "title": "a \u00b7 Sign in, step 2 (code)",
+      "page": "buy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "OrderDetails.dc.html": {
+      "x": 3040,
+      "y": 10600,
+      "w": 1440,
+      "h": 2300,
+      "title": "b \u00b7 Order details",
+      "page": "buy",
+      "expand": "fill"
+    },
+    "Recipients.dc.html": {
+      "x": 4560,
+      "y": 10600,
+      "w": 1440,
+      "h": 1300,
+      "title": "c \u00b7 Saved recipients",
+      "page": "buy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SavedCards.dc.html": {
+      "x": 6080,
+      "y": 10600,
+      "w": 1440,
+      "h": 1700,
+      "title": "d \u00b7 Saved cards",
+      "page": "buy",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Category.dc.html",
+    "Product.dc.html",
+    "StageClosed.dc.html",
+    "StageOpen.dc.html",
+    "CartDrawer.dc.html",
+    "MegaMenu.dc.html",
+    "HomeMobile.dc.html",
+    "ProductMobile.dc.html",
+    "Header.dc.html",
+    "Footer.dc.html",
+    "Cover.dc.html",
+    "Tile.dc.html",
+    "PoemEditor.dc.html",
+    "Preview.dc.html",
+    "Cart.dc.html",
+    "CartEmpty.dc.html",
+    "Checkout.dc.html",
+    "Confirmation.dc.html",
+    "Orders.dc.html",
+    "Tracking.dc.html",
+    "Account.dc.html",
+    "RequestStep4.dc.html",
+    "RequestDetails.dc.html",
+    "RequestDone.dc.html",
+    "CartMobile.dc.html",
+    "CheckoutMobile.dc.html",
+    "Spread.dc.html",
+    "MHeader.dc.html",
+    "Artists.dc.html",
+    "ArtistProfile.dc.html",
+    "Portrait.dc.html",
+    "SignIn.dc.html",
+    "SignInCode.dc.html",
+    "OrderDetails.dc.html",
+    "Recipients.dc.html",
+    "SavedCards.dc.html"
+  ],
+  "notes": {
+    "desktop": {
+      "x": 0,
+      "y": -300,
+      "text": "Desktop \u00b7 1440",
+      "kind": "title1",
+      "maxW": 6180,
+      "page": "browse"
+    },
+    "mobile": {
+      "x": 0,
+      "y": 3750,
+      "text": "Mobile \u00b7 390",
+      "kind": "title1",
+      "maxW": 860,
+      "page": "browse"
+    },
+    "components": {
+      "x": 0,
+      "y": 7150,
+      "text": "Shared components",
+      "kind": "title1",
+      "maxW": 2110,
+      "page": "browse"
+    },
+    "buy_t": {
+      "x": 0,
+      "y": -300,
+      "text": "Poem, cart & checkout",
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "buy"
+    },
+    "buy_acct": {
+      "x": 0,
+      "y": 2400,
+      "text": "After the order",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "buy"
+    },
+    "buy_req": {
+      "x": 0,
+      "y": 4800,
+      "text": "Custom poem request",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "buy"
+    },
+    "buy_mob": {
+      "x": 0,
+      "y": 6200,
+      "text": "Mobile \u00b7 390",
+      "kind": "title1",
+      "maxW": 860,
+      "page": "buy"
+    },
+    "buy_comp": {
+      "x": 0,
+      "y": 9300,
+      "text": "New shared components",
+      "kind": "title1",
+      "maxW": 1190,
+      "page": "buy"
+    },
+    "artists": {
+      "x": 6260,
+      "y": -300,
+      "text": "Artists",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "browse"
+    },
+    "buy_more": {
+      "x": 0,
+      "y": 10300,
+      "text": "Sign in & account",
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "buy"
+    }
+  }
+}

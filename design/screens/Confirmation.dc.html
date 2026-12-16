@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order placed · Dynasty Letters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+input:focus{outline:2px solid #8A6A1F;outline-offset:1px}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background-color: #FAF6EE; background-image: radial-gradient(rgba(43,42,46,0.035) 0.6px, transparent 0.9px), radial-gradient(rgba(138,106,31,0.03) 0.6px, transparent 0.9px); background-size: 4px 4px, 7px 7px; background-position: 0 0, 2px 3px">
+  <dc-import name="Header" cart-count="{{ 0 }}" hint-size="100%,141px"></dc-import>
+  <main style="max-width: 1180px; margin: 0 auto; padding: 28px 24px 48px; box-sizing: border-box">
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section aria-labelledby="ok-h" style="position: relative; flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 28px 28px 24px; overflow: hidden">
+        <svg aria-hidden="true" width="190" height="130" viewBox="0 0 190 130" style="position: absolute; right: 22px; top: 18px"><g fill="none" stroke="#2B2A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 40 C70 38 120 39 160 37 C161 62 160 90 161 112 C120 114 70 113 29 114 C28 90 29 62 30 40 Z" fill="#FFFDF8" transform="rotate(-5 95 76)"></path><path d="M30 40 C55 58 78 74 95 84 C112 74 135 58 160 37" transform="rotate(-5 95 76)"></path><circle cx="95" cy="80" r="12" fill="#C9A24B" fill-opacity="0.85" stroke="#8A6A1F"></circle><path d="M95 86 C90 83 89 79.5 91.4 77.6 C93 76.5 95 77.6 95 79.4 C95 77.6 97 76.5 98.6 77.6 C101 79.5 100 83 95 86 Z" stroke-width="1"></path><path d="M150 16 C160 10 172 12 178 20" stroke="#C9A24B"></path><path d="M14 22 V32 M9 27 H19" stroke="#C9A24B"></path><path d="M168 118 C174 114 180 116 184 120" stroke-width="1" stroke-dasharray="2 3"></path></g></svg>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span style="width: 40px; height: 40px; border-radius: 50%; background: #C9A24B; display: grid; place-items: center; flex: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1E22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 17 L19 7"></path></svg></span>
+          <h1 id="ok-h" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 38px; font-weight: 600; margin: 0; line-height: 1.1">Order placed, thank you!</h1>
+        </div>
+        <p style="margin: 10px 0 0; font-size: 15px; max-width: 520px; line-height: 1.55">Confirmation sent to <strong style="font-weight: 600">sam.carter@gmail.com</strong>. We'll email you again when your cards ship.</p>
+        <dl style="display: grid; grid-template-columns: 150px 1fr; gap: 8px 16px; margin: 20px 0 0; font-size: 14px; max-width: 640px">
+          <dt style="color: #6B6760">Order number</dt><dd style="margin: 0; font-weight: 600">DL-2027-04817</dd>
+          <dt style="color: #6B6760">Arriving by</dt><dd style="margin: 0; font-weight: 700; font-size: 16px">Fri, Feb 12</dd>
+          <dt style="color: #6B6760">Mailing to</dt><dd style="margin: 0">Jordan Ellis, 2418 Magnolia Ave, Austin, TX 78704</dd>
+          <dt style="color: #6B6760">Printing starts</dt><dd style="margin: 0">Tue, Feb 9. You can edit your poems until then.</dd>
+        </dl>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 22px; padding-top: 20px; border-top: 1px solid #E8E1D3">
+          <sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+            <div style="display: flex; gap: 16px; align-items: center">
+              <span style="flex: none; display: grid; place-items: center; width: 78px; height: 96px; background: #F3ECDF; border-radius: 6px"><span style="display: block; width: 52px; box-shadow: 0 4px 8px rgba(43,42,46,0.18)"><dc-import name="Cover" motif="{{c.motif}}" word="{{c.word}}" tint="{{c.tint}}" hint-size="100%,72px"></dc-import></span></span>
+              <div style="flex: 1; min-width: 0">
+                <div style="font-size: 15px; font-weight: 600">{{c.title}}</div>
+                <div style="font-family: Caveat, cursive; font-size: 19px; line-height: 1.2; margin-top: 3px; color: #2B2A2E">{{c.l1}}</div>
+                <div style="font-size: 13px; color: #6B6760; margin-top: 2px">To {{c.to}} · <a href="PoemEditor.dc.html">Edit poem</a></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px">
+          <a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 46px; padding: 0 24px; border-radius: 8px; background: #2B2A2E; color: #FAF6EE; font-size: 15px; font-weight: 600; text-decoration: none">Continue shopping</a>
+          <a href="Orders.dc.html" style="display: inline-flex; align-items: center; height: 46px; padding: 0 24px; border-radius: 8px; border: 1px solid #2B2A2E; background: #FFFFFF; color: #1F1E22; font-size: 15px; font-weight: 600; text-decoration: none">View order details</a>
+        </div>
+      </section>
+
+      <aside aria-labelledby="save-h" style="flex: 1 1 300px; max-width: 360px; min-width: 280px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 22px">
+        <h2 id="save-h" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 600; margin: 0; line-height: 1.15">Save your details and track this order</h2>
+        <p style="margin: 8px 0 14px; font-size: 14px; line-height: 1.5; color: #1F1E22">Next time, checkout is one tap. No password: we'll email you a sign-in link.</p>
+        <label for="save-email" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px">Email</label>
+        <input id="save-email" type="email" autocomplete="email" value="sam.carter@gmail.com" style="width: 100%; box-sizing: border-box; height: 44px; border: 1px solid #CFC5B2; border-radius: 8px; padding: 0 12px; font-family: Inter, sans-serif; font-size: 15px; color: #1F1E22">
+        <button style="width: 100%; margin-top: 12px; height: 46px; border-radius: 8px; background: #C9A24B; border: 1px solid #B48D35; color: #1F1E22; font-family: Inter, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Email me a sign-in link</button>
+        <ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #6B6760">
+          <li style="display: flex; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M5 12.5 L10 17 L19 7"></path></svg>Track this order and edit poems before printing</li>
+          <li style="display: flex; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M5 12.5 L10 17 L19 7"></path></svg>Save Jordan's address for next time</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section aria-labelledby="more-h" style="margin-top: 20px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 20px 20px 24px">
+      <div style="display: flex; align-items: baseline; gap: 18px; margin-bottom: 18px">
+        <h2 id="more-h" style="position: relative; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; margin: 0">More from Amara Okafor<svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -6px; width: 60%; height: 8px"><path d="M2 6 C20 3 38 7.5 56 4.6 C72 2.4 86 6 98 4" fill="none" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></h2>
+        <a href="#" style="font-size: 14px; font-weight: 500">See all 38 cards</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px">
+        <sc-for list="{{more}}" as="p" hint-placeholder-count="5"><dc-import name="Tile" item="{{p}}" hint-size="100%,440px"></dc-import></sc-for>
+      </div>
+    </section>
+  </main>
+  <dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      cards: [
+        { title: 'Every Tomorrow With You', motif: 'heart', word: 'always', tint: '#FBF6EA', l1: "“I don't need the stars explained...”", to: 'Jordan' },
+        { title: 'Still My Favorite Hello', motif: 'birds', word: 'hello', tint: '#F7F0EC', l1: "“Of all the words I've learned to say...”", to: 'Mom' },
+        { title: 'Under the Same Moon', motif: 'moon', word: 'goodnight, love', tint: '#F3EEE6', l1: '“Wherever you are falling asleep...”', to: 'Ava' }
+      ],
+      more: [
+        { title: 'Sealed With Everything', artist: 'Amara Okafor', price: '$7.99', motif: 'seal', word: 'yours', tint: '#F6EFE2', rating: 4.7, reviews: '388' },
+        { title: 'A Letter I Never Sent', artist: 'Amara Okafor', price: '$7.49', motif: 'seal', word: 'finally', tint: '#F7F0EC', rating: 4.9, reviews: '88', isNew: true },
+        { title: 'Two Hearts, One Line', artist: 'Amara Okafor', price: '$6.49', motif: 'heart', word: 'together', tint: '#F3EEE6', rating: 4.8, reviews: '132' },
+        { title: 'Morning Light For You', artist: 'Amara Okafor', price: '$5.99', motif: 'sun', word: 'good morning', tint: '#FBF6EA', rating: 4.7, reviews: '61' },
+        { title: 'Where the Branches Meet', artist: 'Amara Okafor', price: '$6.99', motif: 'branch', word: 'always home', tint: '#F6EFE2', rating: 4.8, reviews: '77' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

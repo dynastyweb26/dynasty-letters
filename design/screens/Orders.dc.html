@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your Orders · Dynasty Letters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+input:focus,select:focus{outline:2px solid #8A6A1F;outline-offset:1px}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background-color: #FAF6EE; background-image: radial-gradient(rgba(43,42,46,0.035) 0.6px, transparent 0.9px), radial-gradient(rgba(138,106,31,0.03) 0.6px, transparent 0.9px); background-size: 4px 4px, 7px 7px; background-position: 0 0, 2px 3px">
+  <dc-import name="Header" cart-count="{{ 0 }}" hint-size="100%,141px"></dc-import>
+  <main style="max-width: 1000px; margin: 0 auto; padding: 18px 24px 48px; box-sizing: border-box">
+    <nav aria-label="Breadcrumb" style="font-size: 13px; color: #6B6760; display: flex; gap: 8px"><a href="Account.dc.html">Your Account</a><span aria-hidden="true">›</span><span style="color: #1F1E22">Your Orders</span></nav>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px">
+      <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; font-weight: 600; margin: 0">Your Orders</h1>
+      <form role="search" style="display: flex; gap: 8px; margin: 0">
+        <label for="ord-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search all orders</label>
+        <div style="position: relative">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6760" stroke-width="2" stroke-linecap="round" style="position: absolute; left: 12px; top: 13px"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 L20.5 20.5"></path></svg>
+          <input id="ord-q" type="search" placeholder="Search all orders" style="width: 300px; box-sizing: border-box; height: 44px; border: 1px solid #CFC5B2; border-radius: 8px; padding: 0 12px 0 38px; font-family: Inter, sans-serif; font-size: 15px; background: #FFFFFF">
+        </div>
+        <button type="submit" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 0; background: #2B2A2E; color: #FAF6EE; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Search orders</button>
+      </form>
+    </div>
+    <div role="tablist" aria-label="Order views" style="display: flex; flex-wrap: wrap; gap: 4px 22px; border-bottom: 1px solid #E8E1D3; margin-top: 18px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="background: transparent; border: 0; border-bottom: 3px solid {{t.line}}; padding: 12px 2px 9px; font-family: Inter, sans-serif; font-size: 15px; font-weight: {{t.weight}}; color: #1F1E22; cursor: pointer; margin-bottom: -1px">{{t.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; margin: 16px 0; font-size: 14px">
+      <strong style="font-weight: 600">{{summary}}</strong>
+      <label for="ord-range" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Time range</label>
+      <select id="ord-range" style="height: 38px; border: 1px solid #CFC5B2; border-radius: 8px; padding: 0 10px; background: #F7F4EE; font-family: Inter, sans-serif; font-size: 14px; color: #1F1E22"><option>past 3 months</option><option>2027</option><option>2026</option><option>2025</option></select>
+    </div>
+
+    <sc-if value="{{showOrders}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <sc-for list="{{orders}}" as="o" hint-placeholder-count="3">
+          <article style="background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; overflow: hidden">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: flex-start; background: #F3EEE4; border-bottom: 1px solid #E8E1D3; padding: 12px 20px; font-size: 13px">
+              <div><div style="color: #6B6760; font-size: 12px">Order placed</div><div style="margin-top: 2px">{{o.placed}}</div></div>
+              <div><div style="color: #6B6760; font-size: 12px">Total</div><div style="margin-top: 2px">{{o.total}}</div></div>
+              <div><div style="color: #6B6760; font-size: 12px">Ship to</div><div style="margin-top: 2px"><a href="#">{{o.shipTo}}</a></div></div>
+              <div style="margin-left: auto; text-align: right"><div style="color: #6B6760; font-size: 12px">Order # {{o.num}}</div><div style="margin-top: 2px; display: flex; gap: 12px; justify-content: flex-end"><a href="Tracking.dc.html">View order details</a><a href="#">Invoice</a></div></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; padding: 18px 20px">
+              <div style="flex: 1 1 420px; min-width: 0">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+                  <span style="font-size: 18px; font-weight: 700">{{o.status}}</span>
+                  <span style="font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; background: {{o.pillBg}}; color: {{o.pillFg}}; border: 1px solid {{o.pillLine}}">{{o.pill}}</span>
+                </div>
+                <div style="font-size: 13px; color: #6B6760; margin-top: 3px">{{o.sub}}</div>
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px">
+                  <sc-for list="{{o.cards}}" as="c" hint-placeholder-count="2">
+                    <div style="display: flex; gap: 14px; align-items: center">
+                      <span style="flex: none; display: grid; place-items: center; width: 64px; height: 78px; background: #F3ECDF; border-radius: 6px"><span style="display: block; width: 42px; box-shadow: 0 4px 8px rgba(43,42,46,0.18)"><dc-import name="Cover" motif="{{c.motif}}" word="{{c.word}}" tint="{{c.tint}}" hint-size="100%,58px"></dc-import></span></span>
+                      <div style="min-width: 0">
+                        <a href="Product.dc.html" style="font-size: 15px; font-weight: 500">{{c.title}}</a>
+                        <div style="font-family: Caveat, cursive; font-size: 18px; line-height: 1.2; margin-top: 2px; color: #2B2A2E">{{c.l1}}</div>
+                        <div style="font-size: 12px; color: #6B6760; margin-top: 1px">To {{c.to}}</div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="flex: 0 1 240px; min-width: 200px; display: flex; flex-direction: column; gap: 8px">
+                <a href="Tracking.dc.html" style="display: grid; place-items: center; height: 40px; border-radius: 8px; background: #C9A24B; border: 1px solid #B48D35; color: #1F1E22; font-size: 14px; font-weight: 600; text-decoration: none">Track package</a>
+                <a href="Tracking.dc.html" style="display: grid; place-items: center; height: 40px; border-radius: 8px; background: #FFFFFF; border: 1px solid #CFC5B2; color: #1F1E22; font-size: 14px; font-weight: 500; text-decoration: none">View order details</a>
+                <sc-if value="{{o.canEdit}}" hint-placeholder-val="{{ false }}">
+                  <a href="PoemEditor.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 8px; background: #FFFFFF; border: 1px solid #2B2A2E; color: #1F1E22; font-size: 14px; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1F1E22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L5 15 L16 4 C17 3 18.6 3 19.6 4 C20.6 5 20.6 6.6 19.6 7.6 L8.6 18.6 Z"></path></svg>Edit poem</a>
+                </sc-if>
+                <a href="Cart.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 8px; background: #FFFFFF; border: 1px solid #CFC5B2; color: #1F1E22; font-size: 14px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1F1E22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 A8 8 0 1 0 6.5 6.2"></path><path d="M4 4 V9 H9"></path></svg>Buy it again</a>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showBuyAgain}}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 20px">
+        <sc-for list="{{again}}" as="p" hint-placeholder-count="4"><dc-import name="Tile" item="{{p}}" hint-size="100%,440px"></dc-import></sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{showPoems}}" hint-placeholder-val="{{ false }}">
+      <article style="background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+        <div style="flex: 1 1 400px">
+          <div style="font-size: 12px; color: #6B6760">Request # CP-0219 · Sent Feb 2</div>
+          <div style="font-size: 18px; font-weight: 700; margin-top: 4px">A poet is writing your draft</div>
+          <div style="font-size: 14px; margin-top: 4px">For Grandma's 90th · Birthday · Heartfelt</div>
+          <div style="font-family: Caveat, cursive; font-size: 19px; margin-top: 6px; color: #2B2A2E">"her garden, Sunday pancakes, and how she hums while she cooks"</div>
+        </div>
+        <a href="#" style="display: grid; place-items: center; height: 40px; padding: 0 18px; border-radius: 8px; background: #FFFFFF; border: 1px solid #CFC5B2; color: #1F1E22; font-size: 14px; font-weight: 500; text-decoration: none">View request</a>
+      </article>
+    </sc-if>
+  </main>
+  <dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'Orders' }; }
+  renderVals() {
+    const tab = this.state.tab;
+    const pill = (kind) => kind === 'done'
+      ? { pillBg: '#F3EEE4', pillFg: '#1F1E22', pillLine: '#E8E1D3' }
+      : (kind === 'print' ? { pillBg: '#F1E4C2', pillFg: '#1F1E22', pillLine: '#E3D3A8' } : { pillBg: '#FFFFFF', pillFg: '#1F1E22', pillLine: '#2B2A2E' });
+    const all = [
+      { num: 'DL-2027-05102', placed: 'February 10, 2027', total: '$8.47', shipTo: 'Sam Carter', status: 'Order placed', pill: 'Placed', sub: 'Printing starts Thu, Feb 11. You can still edit the poem.', canEdit: true, shipped: false, ...pill('placed'),
+        cards: [{ title: 'Thinking of You Today', motif: 'branch', word: 'thinking of you', tint: '#F7F0EC', l1: '“No big reason, no special day...”', to: 'Priya' }] },
+      { num: 'DL-2027-04817', placed: 'February 8, 2027', total: '$22.70', shipTo: 'Jordan Ellis', status: 'Arriving Friday', pill: 'Printing', sub: 'Printing now. Ships Wed, Feb 10.', canEdit: false, shipped: false, ...pill('print'),
+        cards: [{ title: 'Every Tomorrow With You', motif: 'heart', word: 'always', tint: '#FBF6EA', l1: "“I don't need the stars explained...”", to: 'Jordan' }, { title: 'Still My Favorite Hello', motif: 'birds', word: 'hello', tint: '#F7F0EC', l1: "“Of all the words I've learned to say...”", to: 'Mom' }, { title: 'Under the Same Moon', motif: 'moon', word: 'goodnight, love', tint: '#F3EEE6', l1: '“Wherever you are falling asleep...”', to: 'Ava' }] },
+      { num: 'DL-2027-03966', placed: 'January 28, 2027', total: '$8.47', shipTo: 'Sam Carter', status: 'Delivered Feb 1', pill: 'Delivered', sub: 'Left in mailbox.', canEdit: false, shipped: true, ...pill('done'),
+        cards: [{ title: 'Happy Birthday, Brightest', motif: 'balloons', word: 'make a wish', tint: '#FBF6EA', l1: '“Another year of you, and look...”', to: 'Marcus' }] }
+    ];
+    const list = tab === 'Not Yet Shipped' ? all.filter((o) => !o.shipped) : all;
+    return {
+      tabs: ['Orders', 'Buy Again', 'Not Yet Shipped', 'Custom Poems'].map((l) => ({ label: l, on: l === tab, line: l === tab ? '#C9A24B' : 'transparent', weight: l === tab ? '700' : '400', pick: () => this.setState({ tab: l }) })),
+      summary: tab === 'Buy Again' ? '4 cards you sent before' : (tab === 'Custom Poems' ? '1 request' : list.length + ' orders placed in'),
+      showOrders: tab === 'Orders' || tab === 'Not Yet Shipped', showBuyAgain: tab === 'Buy Again', showPoems: tab === 'Custom Poems',
+      orders: list,
+      again: [
+        { title: 'Every Tomorrow With You', artist: 'Amara Okafor', price: '$6.99', motif: 'heart', word: 'always', tint: '#FBF6EA', rating: 4.8, reviews: '1,214' },
+        { title: 'Still My Favorite Hello', artist: 'Jonah Reyes', price: '$6.49', motif: 'birds', word: 'hello', tint: '#F7F0EC', rating: 4.9, reviews: '862' },
+        { title: 'Under the Same Moon', artist: 'Lena Marsh', price: '$7.49', motif: 'moon', word: 'goodnight, love', tint: '#F3EEE6', rating: 4.8, reviews: '540' },
+        { title: 'Happy Birthday, Brightest', artist: 'Priya Nand', price: '$5.99', motif: 'balloons', word: 'make a wish', tint: '#FBF6EA', rating: 4.8, reviews: '731' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

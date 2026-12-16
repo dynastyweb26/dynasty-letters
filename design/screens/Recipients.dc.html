@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saved recipients · Dynasty Letters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background-color: #FAF6EE; background-image: radial-gradient(rgba(43,42,46,0.035) 0.6px, transparent 0.9px), radial-gradient(rgba(138,106,31,0.03) 0.6px, transparent 0.9px); background-size: 4px 4px, 7px 7px; background-position: 0 0, 2px 3px">
+  <dc-import name="Header" cart-count="{{ 0 }}" hint-size="100%,141px"></dc-import>
+  <main style="max-width: 1000px; margin: 0 auto; padding: 18px 24px 56px; box-sizing: border-box">
+    <nav aria-label="Breadcrumb" style="font-size: 13px; color: #6B6760; display: flex; gap: 8px"><a href="Account.dc.html">Your Account</a><span aria-hidden="true">›</span><span style="color: #1F1E22">Saved recipients</span></nav>
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 12px">
+      <div>
+        <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; font-weight: 600; margin: 0; line-height: 1.05">Saved recipients</h1>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #6B6760">The people you write to. Pick one at checkout and we'll mail the card for you.</p>
+      </div>
+      <a href="#" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 8px; background: #C9A24B; border: 1px solid #B48D35; color: #1F1E22; font-size: 15px; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1E22" stroke-width="2.4" stroke-linecap="round"><path d="M12 5 V19 M5 12 H19"></path></svg>Add a recipient</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-top: 24px">
+      <sc-for list="{{people}}" as="p" hint-placeholder-count="5">
+        <article style="display: flex; flex-direction: column; background: #FFFFFF; border: {{p.border}}; border-radius: 8px; padding: 18px 20px">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 24px">
+            <span style="font-size: 12px; font-weight: 600; border: 1px solid #E8E1D3; border-radius: 999px; padding: 2px 10px; background: #FBF8F1">{{p.rel}}</span>
+            <sc-if value="{{p.isDefault}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #2B2A2E; color: #FAF6EE">Default</span></sc-if>
+          </div>
+          <div style="font-size: 17px; font-weight: 600; margin-top: 10px">{{p.name}}</div>
+          <div style="font-size: 14px; line-height: 1.55; margin-top: 4px">{{p.street}}<br>{{p.city}}</div>
+          <div style="font-size: 13px; color: #6B6760; margin-top: 6px">{{p.phone}}</div>
+          <div style="font-size: 13px; color: #6B6760; margin-top: 2px">{{p.last}}</div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: auto; padding-top: 14px; font-size: 14px">
+            <a href="#" style="padding: 8px 4px 8px 0">Edit</a>
+            <span aria-hidden="true" style="color: #E8E1D3">|</span>
+            <button onClick="{{p.remove}}" style="border: 0; background: transparent; color: #8A6A1F; font-family: Inter, sans-serif; font-size: 14px; padding: 8px 4px; cursor: pointer">Delete</button>
+            <sc-if value="{{p.notDefault}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="color: #E8E1D3">|</span><button onClick="{{p.makeDefault}}" style="border: 0; background: transparent; color: #8A6A1F; font-family: Inter, sans-serif; font-size: 14px; padding: 8px 4px; cursor: pointer">Set as default</button></sc-if>
+          </div>
+        </article>
+      </sc-for>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 220px; border: 1.5px dashed #CFC5B2; border-radius: 8px; background: transparent; text-decoration: none; color: #1F1E22">
+        <svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48"><g fill="none" stroke="#2B2A2E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8 C22 7.4 42 7.8 58 7.2 C58.6 20 58.2 32 58.5 42 C42 42.6 22 42.2 5.6 42.6 C5.2 32 5.8 20 6 8 Z" fill="#FFFDF8"></path><path d="M6 8 L32 27 L58 7.2"></path><path d="M32 33 V45 M26 39 H38" stroke="#C9A24B" stroke-width="2"></path></g></svg>
+        <span style="font-size: 15px; font-weight: 600">Add a recipient</span>
+        <span style="font-size: 13px; color: #6B6760">Name, relationship and address</span>
+      </a>
+    </div>
+  </main>
+  <dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { def: 'jordan', gone: [] };
+  }
+  renderVals() {
+    const s = this.state;
+    const all = [
+      { id: 'jordan', name: 'Jordan Ellis', rel: 'Partner', street: '2418 Magnolia Ave', city: 'Austin, TX 78704', phone: '(512) 555-0147', last: 'Last card: Feb 8, 2027' },
+      { id: 'mom', name: 'Linda Carter', rel: 'Mom', street: '911 Briarwood Dr', city: 'Mesquite, TX 75149', phone: '(972) 555-0183', last: 'Last card: Feb 8, 2027' },
+      { id: 'ruth', name: 'Ruth Carter', rel: 'Grandma', street: '44 Pecan Hollow Ln', city: 'Tyler, TX 75701', phone: 'No phone saved', last: 'Birthday: March 3' },
+      { id: 'ava', name: 'Ava Martinez', rel: 'Best friend', street: '3300 W Lake St, Apt 5B', city: 'Chicago, IL 60612', phone: '(312) 555-0129', last: 'Last card: Feb 8, 2027' },
+      { id: 'marcus', name: 'Marcus Carter', rel: 'Brother', street: '1207 Ridgeview Ct', city: 'Denver, CO 80211', phone: '(720) 555-0161', last: 'Last card: Jan 28, 2027' }
+    ];
+    return {
+      people: all.filter((p) => s.gone.indexOf(p.id) < 0).map((p) => ({
+        ...p, isDefault: p.id === s.def, notDefault: p.id !== s.def,
+        border: p.id === s.def ? '2px solid #2B2A2E' : '1px solid #E8E1D3',
+        remove: () => this.setState({ gone: [...this.state.gone, p.id] }),
+        makeDefault: () => this.setState({ def: p.id })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

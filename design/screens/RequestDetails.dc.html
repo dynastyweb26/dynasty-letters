@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your details · Custom poem</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+input:focus,textarea:focus{outline:2px solid #8A6A1F;outline-offset:1px}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background-color: #FAF6EE; background-image: radial-gradient(rgba(43,42,46,0.035) 0.6px, transparent 0.9px), radial-gradient(rgba(138,106,31,0.03) 0.6px, transparent 0.9px); background-size: 4px 4px, 7px 7px; background-position: 0 0, 2px 3px">
+  <header style="background-color: #2B2A2E; background-image: linear-gradient(180deg, #36353A 0%, #2B2A2E 55%, #262529 100%); color: #FAF6EE">
+    <div style="max-width: 1440px; margin: 0 auto; padding: 12px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <a href="Main.dc.html" aria-label="Dynasty Letters home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+        <svg aria-hidden="true" width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#C9A24B" stroke-width="3" stroke-dasharray="2.4 1.5" stroke-linecap="round"></circle><circle cx="20" cy="20" r="15.5" fill="#C9A24B"></circle><circle cx="20" cy="20" r="12.2" fill="none" stroke="#2B2A2E" stroke-width="0.9"></circle><path d="M13.5 27 C17.5 20 23 14.5 28.5 11.5 C26.6 16.6 21.8 22.2 15.8 26 Z" fill="#2B2A2E"></path></svg>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 600; color: #FAF6EE">Dynasty <span style="color: #C9A24B">Letters</span></span>
+      </a>
+      <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 600">Custom poem request</span>
+      <a href="Main.dc.html" style="color: #FAF6EE; font-size: 14px; font-weight: 500; padding: 10px 4px">Save and exit</a>
+    </div>
+  </header>
+  <main style="flex: 1; display: flex; justify-content: center; padding: 48px 24px 64px">
+    <section aria-labelledby="q-h" style="width: 100%; max-width: 640px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 32px 36px 30px; align-self: flex-start">
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #6B6760; margin-bottom: 8px"><span>Step 7 of 7</span><span>100%</span></div>
+      <div role="progressbar" aria-label="Request progress" aria-valuemin="1" aria-valuemax="7" aria-valuenow="7" style="height: 4px; border-radius: 2px; background: #EFE8DA; overflow: hidden; margin-bottom: 28px"><div style="height: 100%; width: 100%; background: #C9A24B"></div></div>
+      <h1 id="q-h" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 38px; font-weight: 600; margin: 0; line-height: 1.1">Your details</h1>
+      <p style="margin: 8px 0 22px; font-size: 15px; line-height: 1.55">So your poet can reach you with the draft.</p>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+      <div>
+        <label for="rd-name" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Your name</label>
+        <input id="rd-name" type="text" autocomplete="name" value="Sam Carter" style="width: 100%; box-sizing: border-box; height: 46px; border: 1px solid #CFC5B2; border-radius: 8px; padding: 0 12px; font-family: Inter, sans-serif; font-size: 16px; color: #1F1E22">
+      </div>
+      <div>
+        <label for="rd-email" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Email</label>
+        <input id="rd-email" type="email" autocomplete="email" value="sam.carter@gmail.com" style="width: 100%; box-sizing: border-box; height: 46px; border: 1px solid #CFC5B2; border-radius: 8px; padding: 0 12px; font-family: Inter, sans-serif; font-size: 16px; color: #1F1E22">
+      </div>
+      <div>
+        <label for="rd-phone" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Phone <span style="font-weight: 400; color: #6B6760">(required)</span></label>
+        <input id="rd-phone" type="tel" autocomplete="tel" required aria-required="true" aria-invalid="{{bad}}" aria-describedby="rd-phone-note rd-phone-err" value="{{phone}}" onChange="{{onPhone}}" style="width: 100%; box-sizing: border-box; height: 46px; border: {{border}}; border-radius: 8px; padding: 0 12px; font-family: Inter, sans-serif; font-size: 16px; color: #1F1E22">
+        <sc-if value="{{bad}}" hint-placeholder-val="{{ true }}">
+          <div id="rd-phone-err" role="alert" style="display: flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; font-weight: 500; color: #9B2C3A"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9B2C3A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5 V13 M12 16.5 V16.6"></path></svg>Enter a 10-digit phone number, like (214) 555-0198.</div>
+        </sc-if>
+        <div id="rd-phone-note" style="font-size: 13px; color: #6B6760; margin-top: 8px">We may call with a quick question about the poem. No marketing calls, ever.</div>
+      </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 30px">
+        <a href="RequestStep4.dc.html" style="display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 8px; border: 1px solid #2B2A2E; background: #FFFFFF; color: #1F1E22; font-size: 15px; font-weight: 600; text-decoration: none">Back</a>
+        <a href="RequestDone.dc.html" style="display: inline-flex; align-items: center; height: 46px; padding: 0 28px; border-radius: 8px; background: #C9A24B; border: 1px solid #B48D35; color: #1F1E22; font-size: 15px; font-weight: 600; text-decoration: none">Send my request</a>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { phone: '(214) 555-01' }; }
+  renderVals() {
+    const digits = this.state.phone.replace(/\D/g, '');
+    const bad = digits.length !== 10;
+    return { phone: this.state.phone, bad: bad, border: bad ? '2px solid #9B2C3A' : '1px solid #CFC5B2', onPhone: (e) => this.setState({ phone: e.target.value }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cards mega menu · Dynasty Letters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 700px; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background: #FAF6EE">
+  <dc-import name="Header" cart-count="{{ 0 }}" active="Love" hint-size="100%,141px"></dc-import>
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 141px; bottom: 0; background: rgba(31,30,34,0.35)"></div>
+  <div role="region" aria-label="Cards menu" style="position: absolute; left: 24px; right: 24px; top: 108px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 0 0 8px 8px; box-shadow: 0 18px 40px rgba(31,30,34,0.22); padding: 28px 32px 30px; display: flex; gap: 32px">
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px">
+            <span style="display: block; width: 26px; box-shadow: 0 3px 6px rgba(43,42,46,0.16); transform: rotate(-5deg)"><dc-import name="Cover" motif="{{g.motif}}" word=" " tint="#FBF6EA" hint-size="100%,36px"></dc-import></span>
+            <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 25px; font-weight: 600; margin: 0">{{g.title}}</h2>
+          </div>
+          <svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="display: block; width: 90px; height: 7px; margin: 0 0 12px 34px"><path d="M2 6 C20 3 38 7.5 56 4.6 C72 2.4 86 6 98 4" fill="none" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+            <sc-for list="{{g.links}}" as="l" hint-placeholder-count="4"><li><a href="Category.dc.html" style="display: block; padding: 7px 0; color: #1F1E22; text-decoration: none; font-size: 15px">{{l.t}}</a></li></sc-for>
+          </ul>
+          <a href="Category.dc.html" style="display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 500">All {{g.title}}</a>
+        </div>
+      </sc-for>
+    </div>
+    <a href="Category.dc.html" style="flex: 0 0 250px; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 8px; background: #2B2A2E; color: #FAF6EE; text-decoration: none">
+      <span style="font-size: 13px; color: #E3C67F; font-weight: 500">Valentine's Shop</span>
+      <span style="display: grid; place-items: center; padding: 14px 0"><span style="display: block; width: 110px; transform: rotate(-3deg); box-shadow: 0 12px 26px rgba(0,0,0,0.45)"><dc-import name="Cover" motif="heart" word="always" tint="#FBF6EA" hint-size="100%,154px"></dc-import></span></span>
+      <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.1">Love cards with poems inside</span>
+      <span style="font-size: 13px; color: #D6D0C4">Order by Tue, Feb 9 for Valentine's delivery</span>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const L = (a) => a.map((t) => ({ t: t }));
+    return {
+      groups: [
+        { title: 'Celebrate', motif: 'balloons', links: L(['Birthday', 'Anniversary', 'Graduation', 'Wedding', 'New Baby']) },
+        { title: 'Love', motif: 'heart', links: L(['Romantic', 'Just Because', 'I Miss You']) },
+        { title: 'Comfort', motif: 'lily', links: L(['Sympathy', 'Get Well', 'Encouragement', 'Thinking of You']) },
+        { title: 'Thanks', motif: 'branch', links: L(['Thank You', 'Appreciation']) },
+        { title: 'Holidays', motif: 'moon', links: L(["Valentine's Day", "Mother's Day", "Father's Day", 'Christmas']) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

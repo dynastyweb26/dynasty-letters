@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Every Tomorrow With You (mobile)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+input[type=checkbox]{accent-color:#2B2A2E;width:20px;height:20px;margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background-color: #FAF6EE; background-image: radial-gradient(rgba(43,42,46,0.035) 0.6px, transparent 0.9px); background-size: 4px 4px">
+  <header style="background-color: #2B2A2E; background-image: linear-gradient(180deg, #36353A 0%, #2B2A2E 100%)">
+    <div style="display: flex; align-items: center; gap: 2px; padding: 6px 8px 4px">
+      <button aria-label="Open menu" style="width: 44px; height: 44px; background: transparent; border: 0; display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round"><path d="M4 7 H20 M4 12 H20 M4 17 H20"></path></svg></button>
+      <a href="HomeMobile.dc.html" aria-label="Dynasty Letters home" style="display: flex; align-items: center; gap: 7px; text-decoration: none; flex: 1">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#C9A24B" stroke-width="3" stroke-dasharray="2.4 1.5" stroke-linecap="round"></circle><circle cx="20" cy="20" r="15.5" fill="#C9A24B"></circle><path d="M13.5 27 C17.5 20 23 14.5 28.5 11.5 C26.6 16.6 21.8 22.2 15.8 26 Z" fill="#2B2A2E"></path></svg>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 600; color: #FAF6EE">Dynasty <span style="color: #C9A24B">Letters</span></span>
+      </a>
+      <a href="#" aria-label="Search" style="width: 44px; height: 44px; display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 L20.5 20.5"></path></svg></a>
+      <a href="#" aria-label="Cart, 1 item" style="position: relative; width: 44px; height: 44px; display: grid; place-items: center"><svg aria-hidden="true" width="28" height="24" viewBox="0 0 38 32" fill="none" stroke="#FAF6EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4 H7 L11 22 H30 L34 9 H9"></path><circle cx="13.5" cy="28" r="2"></circle><circle cx="27.5" cy="28" r="2"></circle></svg><span style="position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; border-radius: 9px; background: #C9A24B; color: #1F1E22; font-size: 11px; font-weight: 700; display: grid; place-items: center">1</span></a>
+    </div>
+  </header>
+  <div style="background: #EFE4CB; font-size: 12px; text-align: center; padding: 7px 12px">Printed and mailed within 48 hours · Free shipping on 3+ cards</div>
+
+  <main style="padding: 12px 16px 0">
+    <nav aria-label="Breadcrumb" style="font-size: 13px; color: #6B6760"><a href="#">Love</a> › <a href="#">Romantic</a></nav>
+    <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 600; line-height: 1.08; margin: 6px 0 4px">Every Tomorrow With You</h1>
+    <div style="font-size: 14px; color: #6B6760">Hand-drawn by <a href="#">Amara Okafor</a></div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 6px; font-size: 14px">
+      <span style="display: flex; align-items: center; gap: 5px"><strong style="font-weight: 600">4.8</strong><span style="display: flex; gap: 1px" aria-label="4.8 out of 5 stars"><sc-for list="{{stars}}" as="s" hint-placeholder-count="5"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20"><path d="M10 1.8 L12.5 7 L18.2 7.8 L14.1 11.8 L15.1 17.4 L10 14.7 L4.9 17.4 L5.9 11.8 L1.8 7.8 L7.5 7 Z" fill="#C9A24B" stroke="#8A6A1F" stroke-width="0.6"></path></svg></sc-for></span><a href="#">1,214</a></span>
+      <span>Loved by 1,200 senders</span>
+    </div>
+
+    <div style="margin-top: 14px">
+      <dc-import name="StageClosed" show-hint="{{ false }}" hint-size="100%,500px"></dc-import>
+    </div>
+
+    <div style="display: flex; align-items: flex-start; gap: 2px; line-height: 1; margin-top: 18px"><span style="font-size: 15px; margin-top: 4px">$</span><span style="font-size: 34px; font-weight: 500">{{priceWhole}}</span><span style="font-size: 15px; margin-top: 4px">{{priceCents}}</span></div>
+    <div style="font-size: 15px; margin-top: 8px; line-height: 1.45">Arrives by <strong style="font-weight: 700">Fri, Feb 12</strong><br><span style="font-size: 13px; color: #6B6760">Order by Tue, Feb 9 for Valentine's Day.</span></div>
+
+    <fieldset style="border: 0; padding: 0; margin: 16px 0 0">
+      <legend style="font-size: 14px; font-weight: 600; margin-bottom: 8px; padding: 0">Delivery</legend>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #CFC5B2; border-radius: 8px; overflow: hidden">
+        <sc-for list="{{deliv}}" as="d" hint-placeholder-count="2"><button onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="height: 48px; border: 0; background: {{d.bg}}; color: {{d.fg}}; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">{{d.label}}</button></sc-for>
+      </div>
+    </fieldset>
+    <fieldset style="border: 0; padding: 0; margin: 16px 0 0">
+      <legend style="font-size: 14px; font-weight: 600; margin-bottom: 10px; padding: 0">Size: {{sizeName}}</legend>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{sizes}}" as="z" hint-placeholder-count="2">
+          <button onClick="{{z.pick}}" aria-pressed="{{z.on}}" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 12px 12px; border-radius: 8px; border: {{z.border}}; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; color: #1F1E22; text-align: left">
+            <sc-if value="{{z.fav}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -10px; left: 10px; background: #2B2A2E; color: #FAF6EE; font-size: 11px; font-weight: 600; border-radius: 999px; padding: 2px 8px">Favorite</span></sc-if>
+            <span style="font-weight: 600">{{z.name}}</span><span style="color: #6B6760; font-size: 13px">{{z.dim}}</span><span style="font-weight: 600; font-size: 16px">{{z.price}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </fieldset>
+
+    <section aria-labelledby="mp-poem" style="background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; padding: 18px 16px; margin-top: 20px">
+      <h2 id="mp-poem" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 600; margin: 0">The poem inside</h2>
+      <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.55; margin: 10px 0 14px">
+        <div>I don't need the stars explained,</div><div>or every winding road made plain.</div><div>I only need your hand in mine,</div><div>and one more morning, one more time.</div><div>Whatever comes, wherever we go,</div><div>every tomorrow is home. I know.</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <button aria-pressed="true" style="height: 46px; border-radius: 8px; border: 2px solid #2B2A2E; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #1F1E22">Keep original</button>
+        <span style="position: relative; display: block">
+          <button style="width: 100%; height: 46px; border-radius: 8px; border: 1px solid #CFC5B2; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #1F1E22">Edit poem</button>
+          <svg aria-hidden="true" viewBox="0 0 160 70" preserveAspectRatio="none" style="position: absolute; left: -8px; top: -11px; width: calc(100% + 16px); height: 68px; pointer-events: none"><path d="M18 40 C10 22 42 8 84 8 C126 8 152 20 148 38 C144 56 110 63 74 62 C38 61 12 54 16 34 C18 26 26 20 38 16" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg>
+        </span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
+        <div><label for="m-to" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px">To</label><input id="m-to" type="text" value="Jordan" style="width: 100%; box-sizing: border-box; height: 48px; border: 1px solid #CFC5B2; border-radius: 8px; padding: 0 14px; font-family: Caveat, cursive; font-size: 24px; color: #1F1E22"></div>
+        <div><label for="m-from" style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px">From</label><input id="m-from" type="text" value="Love always, Sam" style="width: 100%; box-sizing: border-box; height: 48px; border: 1px solid #CFC5B2; border-radius: 8px; padding: 0 14px; font-family: Caveat, cursive; font-size: 24px; color: #1F1E22"></div>
+      </div>
+    </section>
+
+    <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; margin-top: 18px; min-height: 44px">
+      <input type="checkbox" style="margin-top: 1px">
+      <span><span style="font-weight: 600">This is a gift</span><br><span style="font-size: 13px; color: #6B6760">Hide price, add a note</span></span>
+    </label>
+
+    <section aria-labelledby="mp-det" style="margin-top: 10px; padding-top: 16px; border-top: 1px solid #E8E1D3">
+      <h2 id="mp-det" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; margin: 0 0 8px">Details</h2>
+      <dl style="display: grid; grid-template-columns: 96px 1fr; gap: 8px 12px; margin: 0; font-size: 14px">
+        <dt style="color: #6B6760">Size</dt><dd style="margin: 0">5 × 7 in, folded</dd>
+        <dt style="color: #6B6760">Paper</dt><dd style="margin: 0">Heavyweight cream cardstock</dd>
+        <dt style="color: #6B6760">Envelope</dt><dd style="margin: 0">Ivory, or charcoal</dd>
+        <dt style="color: #6B6760">Seal</dt><dd style="margin: 0">Gold seal sticker included</dd>
+      </dl>
+    </section>
+  </main>
+
+  <section aria-labelledby="mp-pair" style="margin-top: 22px; padding: 16px 0 20px; background: #FFFFFF; border-top: 1px solid #E8E1D3; border-bottom: 1px solid #E8E1D3">
+    <h2 id="mp-pair" style="position: relative; display: inline-block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 600; margin: 0 0 14px 16px">Pairs well with<svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -5px; width: 100%; height: 7px"><path d="M2 6 C20 3 38 7.5 56 4.6 C72 2.4 86 6 98 4" fill="none" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></h2>
+    <div style="display: flex; gap: 14px; overflow-x: auto; padding: 0 16px">
+      <sc-for list="{{pairs}}" as="it" hint-placeholder-count="3"><div style="flex: 0 0 158px"><dc-import name="Tile" item="{{it}}" hint-size="100%,400px"></dc-import></div></sc-for>
+    </div>
+  </section>
+
+  <div style="height: 24px"></div>
+  <div style="position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px 16px; background: #FFFFFF; border-top: 1px solid #E8E1D3; box-shadow: 0 -6px 18px rgba(43,42,46,0.08)">
+    <a href="#" style="display: grid; place-items: center; height: 50px; border-radius: 8px; background: #C9A24B; border: 1px solid #B48D35; color: #1F1E22; font-size: 15px; font-weight: 600; text-decoration: none">Add to cart</a>
+    <a href="#" style="display: grid; place-items: center; height: 50px; border-radius: 8px; background: #2B2A2E; color: #FAF6EE; font-size: 15px; font-weight: 600; text-decoration: none">Buy now</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { deliv: 'ship', size: 'std' }; }
+  renderVals() {
+    const s = this.state;
+    const price = s.size === 'lg' ? '9.99' : '6.99';
+    return {
+      stars: [1, 2, 3, 4, 5],
+      price: '$' + price,
+      priceWhole: price.split('.')[0], priceCents: price.split('.')[1],
+      deliv: [{ id: 'ship', label: 'Ship to me' }, { id: 'mail', label: 'Mail it to them' }].map((d) => ({
+        label: d.label, on: s.deliv === d.id, bg: s.deliv === d.id ? '#2B2A2E' : '#FFFFFF', fg: s.deliv === d.id ? '#FAF6EE' : '#1F1E22',
+        pick: () => this.setState({ deliv: d.id }) })),
+      sizeName: s.size === 'lg' ? 'Large' : 'Standard',
+      sizes: [{ id: 'std', name: 'Standard', dim: '5 × 7 in', price: '$6.99', fav: false }, { id: 'lg', name: 'Large', dim: '8 × 10 in', price: '$9.99', fav: true }].map((z) => ({
+        ...z, on: s.size === z.id, border: s.size === z.id ? '2px solid #2B2A2E' : '1px solid #CFC5B2', pick: () => this.setState({ size: z.id }) })),
+      pairs: [
+        { title: 'Still My Favorite Hello', artist: 'Jonah Reyes', price: '$6.49', motif: 'birds', word: 'hello', tint: '#F7F0EC', rating: 4.9, reviews: '862' },
+        { title: 'Under the Same Moon', artist: 'Lena Marsh', price: '$7.49', motif: 'moon', word: 'goodnight, love', tint: '#F3EEE6', rating: 4.8, reviews: '540' },
+        { title: 'Sealed With Everything', artist: 'Amara Okafor', price: '$7.99', motif: 'seal', word: 'yours', tint: '#F6EFE2', rating: 4.7, reviews: '388' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

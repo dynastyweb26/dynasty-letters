@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your Account · Dynasty Letters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background-color: #FAF6EE; background-image: radial-gradient(rgba(43,42,46,0.035) 0.6px, transparent 0.9px), radial-gradient(rgba(138,106,31,0.03) 0.6px, transparent 0.9px); background-size: 4px 4px, 7px 7px; background-position: 0 0, 2px 3px">
+  <dc-import name="Header" cart-count="{{ 0 }}" hint-size="100%,141px"></dc-import>
+  <main style="max-width: 1000px; margin: 0 auto; padding: 28px 24px 56px; box-sizing: border-box">
+    <h1 style="position: relative; display: inline-block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; font-weight: 600; margin: 0 0 24px">Your Account<svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -6px; width: 100%; height: 9px"><path d="M2 6 C20 3 38 7.5 56 4.6 C72 2.4 86 6 98 4" fill="none" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></h1>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px">
+
+      <a href="Orders.dc.html" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; text-decoration: none; color: #1F1E22; min-height: 100px">
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" style="flex: none"><g fill="none" stroke="#2B2A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20 L28 11 L48 19.5 L48.5 41 L28.5 49 L8.3 41.5 Z" fill="#F1E4C2"></path><path d="M8 20 L28.4 28.6 L48 19.5 M28.4 28.6 L28.5 49"></path><path d="M18 15.5 L38 24.5" stroke="#C9A24B" stroke-width="2"></path></g></svg>
+        <span><span style="display: block; font-size: 17px; font-weight: 600">Your Orders</span><span style="display: block; font-size: 14px; color: #6B6760; margin-top: 4px; line-height: 1.45">Track, edit poems before printing, or buy again</span></span>
+      </a>
+
+      <a href="#" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; text-decoration: none; color: #1F1E22; min-height: 100px">
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" style="flex: none"><g fill="none" stroke="#2B2A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 25 C22 24.4 34 24.8 43 24.3 C43.6 32 43.2 40 43.5 47 C34 47.6 22 47.2 12.6 47.6 C12.2 40 12.8 32 13 25 Z" fill="#F1E4C2"></path><path d="M19 24.5 V18 C19 12.5 23 8.6 28 8.6 C33 8.6 37 12.5 37 18 V24.3"></path><circle cx="28" cy="34" r="3" fill="#C9A24B" stroke="#8A6A1F"></circle><path d="M28 37 V41"></path></g></svg>
+        <span><span style="display: block; font-size: 17px; font-weight: 600">Login &amp; security</span><span style="display: block; font-size: 14px; color: #6B6760; margin-top: 4px; line-height: 1.45">Email sign-in links, name and phone</span></span>
+      </a>
+
+      <a href="#" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; text-decoration: none; color: #1F1E22; min-height: 100px">
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" style="flex: none"><g fill="none" stroke="#2B2A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15 C22 14.4 36 14.8 47 14.2 C47.5 25 47.2 36 47.5 45 C36 45.6 22 45.2 9.6 45.6 C9.2 36 9.8 25 10 15 Z" fill="#FFFDF8"></path><path d="M10 15 L28.5 30 L47 14.2"></path><circle cx="28.5" cy="30" r="5" fill="#C9A24B" stroke="#8A6A1F"></circle><path d="M16 39 H24 M16 42 H21" stroke-width="1"></path></g></svg>
+        <span><span style="display: block; font-size: 17px; font-weight: 600">Saved recipients</span><span style="display: block; font-size: 14px; color: #6B6760; margin-top: 4px; line-height: 1.45">Addresses for the people you write to</span></span>
+      </a>
+
+      <a href="#" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; text-decoration: none; color: #1F1E22; min-height: 100px">
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" style="flex: none"><g fill="none" stroke="#2B2A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16 C20 15.4 36 15.8 49 15.2 C49.6 24 49.2 33 49.5 41 C36 41.6 20 41.2 6.6 41.6 C6.2 33 6.8 24 7 16 Z" fill="#F1E4C2"></path><path d="M7 23 C20 22.6 36 22.9 49 22.4" stroke-width="3" stroke="#2B2A2E"></path><path d="M13 33 H25" stroke="#C9A24B" stroke-width="2"></path><path d="M38 33 H44"></path></g></svg>
+        <span><span style="display: block; font-size: 17px; font-weight: 600">Saved cards</span><span style="display: block; font-size: 14px; color: #6B6760; margin-top: 4px; line-height: 1.45">Cards you've saved, ready to send</span></span>
+      </a>
+
+      <a href="#" style="display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #FFFFFF; border: 1px solid #E8E1D3; border-radius: 8px; text-decoration: none; color: #1F1E22; min-height: 100px">
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" style="flex: none"><g fill="none" stroke="#2B2A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 C24 9.6 32 9.9 40 9.5 C40.5 22 40.2 36 40.5 47 C32 47.5 24 47.2 13.6 47.6 C13.2 36 13.8 22 14 10 Z" fill="#FFFDF8"></path><path d="M19 18 H34 M19 23 H32 M19 28 H35 M19 33 H28" stroke-width="1"></path><path d="M30 46 C36 36 42 27 50 20 C48 28 42 36 34 43 Z" fill="#C9A24B" fill-opacity="0.6"></path><path d="M30 46 L27 50"></path></g></svg>
+        <span><span style="display: block; font-size: 17px; font-weight: 600">Custom poem requests</span><span style="display: block; font-size: 14px; color: #6B6760; margin-top: 4px; line-height: 1.45">Drafts from our poets, waiting for your OK</span></span>
+      </a>
+
+      <div aria-disabled="true" style="position: relative; display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #FFFFFF; border: 1px dashed #CFC5B2; border-radius: 8px; color: #1F1E22; min-height: 100px">
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" style="flex: none"><g fill="none" stroke="#2B2A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 C21 13.4 35 13.8 47 13.3 C47.6 25 47.2 36 47.5 46 C35 46.6 21 46.2 8.6 46.6 C8.2 36 8.8 25 9 14 Z" fill="#FFFDF8"></path><path d="M9 22 H47.3 M18 9 V17 M38 9 V17"></path><path d="M28 40 C23 36.5 21.5 33 23.6 31 C25.2 29.6 27.4 30.6 28 32.6 C28.6 30.6 30.8 29.6 32.4 31 C34.5 33 33 36.5 28 40 Z" fill="#C9A24B" stroke="#8A6A1F"></path></g></svg>
+        <span><span style="display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600">Important dates <span style="font-size: 11px; font-weight: 600; background: #F1E4C2; border-radius: 999px; padding: 2px 8px">Coming soon</span></span><span style="display: block; font-size: 14px; color: #6B6760; margin-top: 4px; line-height: 1.45">Birthdays and anniversaries, with a reminder in time to mail</span></span>
+      </div>
+    </div>
+
+    <div style="height: 1px; background: #E8E1D3; margin: 36px 0 28px"></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <div>
+          <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; margin: 0 0 10px">{{g.title}}</h2>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px">
+            <sc-for list="{{g.links}}" as="l" hint-placeholder-count="4"><li><a href="#" style="display: block; padding: 6px 0; font-size: 14px">{{l.t}}</a></li></sc-for>
+          </ul>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+  <dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const L = (a) => a.map((t) => ({ t: t }));
+    return {
+      groups: [
+        { title: 'Orders & shipping', links: L(['Track an order', 'Edit a poem before printing', 'Delivery dates', 'Returns & reprints']) },
+        { title: 'Account settings', links: L(['Name, email and phone', 'Saved recipients', 'Email preferences', 'Close your account']) },
+        { title: 'Help', links: L(['Contact us', 'Shipping & delivery', 'How custom poems work', 'Accessibility']) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

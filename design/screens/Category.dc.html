@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Love Cards · Dynasty Letters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF6EE}
+a{color:#8A6A1F}a:hover{color:#5E4813}
+:focus-visible{outline:2px solid #8A6A1F;outline-offset:2px}
+input[type=checkbox],input[type=radio]{accent-color:#2B2A2E;width:18px;height:18px;margin:0}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #1F1E22; background-color: #FAF6EE; background-image: radial-gradient(rgba(43,42,46,0.035) 0.6px, transparent 0.9px), radial-gradient(rgba(138,106,31,0.03) 0.6px, transparent 0.9px); background-size: 4px 4px, 7px 7px; background-position: 0 0, 2px 3px">
+  <dc-import name="Header" cart-count="{{ 1 }}" active="Love" hint-size="100%,141px"></dc-import>
+
+  <main style="max-width: 1440px; margin: 0 auto; padding: 18px 24px 48px; box-sizing: border-box">
+    <nav aria-label="Breadcrumb" style="font-size: 13px; color: #6B6760; display: flex; gap: 8px; flex-wrap: wrap">
+      <a href="Main.dc.html">Home</a><span aria-hidden="true">›</span><a href="#">Cards</a><span aria-hidden="true">›</span><a href="#">Love</a><span aria-hidden="true">›</span><span style="color: #1F1E22">Romantic</span>
+    </nav>
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 10px">
+      <h1 style="position: relative; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; font-weight: 600; margin: 0; line-height: 1.05">Love Cards <span style="font-family: Inter, sans-serif; font-size: 15px; font-weight: 400; color: #6B6760">248 results</span><svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -7px; width: 190px; height: 9px"><path d="M2 6 C20 3 38 7.5 56 4.6 C72 2.4 86 6 98 4" fill="none" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></h1>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 14px">
+        <label for="sort">Sort by</label>
+        <select id="sort" style="height: 40px; border: 1px solid #D9CFBC; border-radius: 8px; background: #FFFFFF; padding: 0 12px; font-family: Inter, sans-serif; font-size: 14px; color: #1F1E22"><option>Featured</option><option>Best selling</option><option>Newest</option><option>Price: low to high</option><option>Price: high to low</option><option>Top rated</option></select>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px" aria-label="Quick filters">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+        <button onClick="{{c.toggle}}" aria-pressed="{{c.on}}" style="height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 22px; align-items: flex-start">
+      <aside aria-label="Filters" style="flex: 0 1 250px; min-width: 220px; display: flex; flex-direction: column; gap: 22px; font-size: 14px">
+        <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <legend style="font-weight: 600; font-size: 15px; margin-bottom: 8px; padding: 0">Delivery</legend>
+          <sc-for list="{{delivery}}" as="d" hint-placeholder-count="2">
+            <label style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 8px; border: {{d.border}}; background: #FFFFFF; cursor: pointer">
+              <input type="radio" name="delivery" checked="{{d.on}}" onChange="{{d.pick}}" style="margin-top: 2px">
+              <span style="display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 600">{{d.title}}</span>
+                <span style="font-size: 13px; color: #6B6760; line-height: 1.35">{{d.sub}}</span>
+              </span>
+            </label>
+          </sc-for>
+        </fieldset>
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+          <fieldset style="border: 0; border-top: 1px solid #E8E1D3; padding: 18px 0 0; margin: 0; display: flex; flex-direction: column; gap: 2px">
+            <legend style="font-weight: 600; font-size: 15px; padding: 0; float: left; width: 100%; margin-bottom: 8px">{{g.title}}</legend>
+            <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="4">
+              <label style="display: flex; align-items: center; gap: 10px; min-height: 34px; cursor: pointer">
+                <input type="{{g.kind}}" name="{{g.title}}" defaultChecked="{{o.on}}">
+                <span style="flex: 1">{{o.t}}</span>
+                <span style="font-size: 12px; color: #6B6760">{{o.n}}</span>
+              </label>
+            </sc-for>
+          </fieldset>
+        </sc-for>
+        <button style="height: 40px; border-radius: 8px; border: 1px solid #D9CFBC; background: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; cursor: pointer; color: #1F1E22">Clear all filters</button>
+      </aside>
+
+      <section aria-label="Results" style="flex: 999 1 560px; min-width: 0">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 24px">
+          <sc-for list="{{cards}}" as="it" hint-placeholder-count="12"><dc-import name="Tile" item="{{it}}" hint-size="100%,460px"></dc-import></sc-for>
+        </div>
+        <nav aria-label="Pagination" style="display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 44px; font-size: 14px">
+          <a href="#" aria-label="Previous page" style="min-width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #E8E1D3; border-radius: 8px; background: #FFFFFF; color: #6B6760; text-decoration: none">‹</a>
+          <span aria-current="page" style="min-width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid #2B2A2E; border-radius: 8px; background: #FFFFFF; font-weight: 600">1</span>
+          <a href="#" style="min-width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #E8E1D3; border-radius: 8px; background: #FFFFFF; color: #1F1E22; text-decoration: none">2</a>
+          <a href="#" style="min-width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #E8E1D3; border-radius: 8px; background: #FFFFFF; color: #1F1E22; text-decoration: none">3</a>
+          <span style="padding: 0 6px; color: #6B6760">…</span>
+          <a href="#" style="min-width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #E8E1D3; border-radius: 8px; background: #FFFFFF; color: #1F1E22; text-decoration: none">21</a>
+          <a href="#" aria-label="Next page" style="min-width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #E8E1D3; border-radius: 8px; background: #FFFFFF; color: #1F1E22; text-decoration: none">›</a>
+        </nav>
+      </section>
+    </div>
+  </main>
+
+  <dc-import name="Footer" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2450}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { delivery: 'ship', chips: { 'Poem inside': true } }; }
+  renderVals() {
+    const P = (t) => t.map((x) => ({ t: x }));
+    const s = this.state;
+    const chipLabels = ['For your partner', 'Anniversary', 'Poem inside', 'Funny', 'Under $7', 'Mail to them'];
+    const O = (arr) => arr.map((a) => ({ t: a[0], n: a[1], on: !!a[2] }));
+    return {
+      chips: chipLabels.map((l) => {
+        const on = !!s.chips[l];
+        return { label: l, on: on, bg: on ? '#2B2A2E' : '#FFFFFF', fg: on ? '#FAF6EE' : '#1F1E22', border: on ? '#2B2A2E' : '#D9CFBC',
+          toggle: () => this.setState({ chips: Object.assign({}, s.chips, { [l]: !on }) }) };
+      }),
+      delivery: [
+        { id: 'ship', title: 'Ship to me', sub: 'Sent to you with an envelope and gold seal' },
+        { id: 'mail', title: 'Mail to them', sub: 'We address, stamp and mail it for you' }
+      ].map((d) => ({ ...d, on: s.delivery === d.id, border: s.delivery === d.id ? '2px solid #2B2A2E' : '1px solid #E8E1D3', pick: () => this.setState({ delivery: d.id }) })),
+      groups: [
+        { title: 'Occasion', kind: 'checkbox', opts: O([['Valentine’s Day', 96, true], ['Anniversary', 64], ['Just Because', 52], ['Engagement', 18], ['Wedding', 22]]) },
+        { title: 'Recipient', kind: 'checkbox', opts: O([['Wife', 71], ['Husband', 58], ['Girlfriend', 44], ['Boyfriend', 39], ['Partner', 86]]) },
+        { title: 'Tone', kind: 'checkbox', opts: O([['Romantic', 132, true], ['Funny', 41], ['Faith', 23], ['Heartfelt', 98]]) },
+        { title: 'Price', kind: 'radio', opts: O([['Any price', '', true], ['Under $6', 48], ['$6 to $8', 161], ['$8 to $10', 39]]) },
+        { title: 'Inside', kind: 'checkbox', opts: O([['Poem', 214, true], ['Blank', 34]]) }
+      ],
+      cards: [
+        { title: 'Every Tomorrow With You', artist: 'Amara Okafor', price: '$6.99', motif: 'heart', word: 'always', tint: '#FBF6EA', rating: 4.8, reviews: '1,214' },
+        { title: 'Still My Favorite Hello', artist: 'Jonah Reyes', price: '$6.49', motif: 'birds', word: 'hello', tint: '#F7F0EC', rating: 4.9, reviews: '862', flipped: true, lines: P(["Of all the words I've learned to say,", 'the best one starts the best of days:', "it's hello, and it's you, and it's here,", 'the same small miracle, year after year.']) },
+        { title: 'Under the Same Moon', artist: 'Lena Marsh', price: '$7.49', motif: 'moon', word: 'goodnight, love', tint: '#F3EEE6', rating: 4.8, reviews: '540', lines: P(['Wherever you are falling asleep,', 'the same moon keeps its watch on you,', 'and I have asked it, as a favor,', 'to tell you that I love you too.']) },
+        { title: 'Sealed With Everything', artist: 'Amara Okafor', price: '$7.99', motif: 'seal', word: 'yours', tint: '#F6EFE2', rating: 4.7, reviews: '388' },
+        { title: 'Fifty Years of Yes', artist: 'Priya Nand', price: '$9.99', motif: 'heart', word: 'still you', tint: '#F7F0EC', rating: 5.0, reviews: '97' },
+        { title: "Just Because It's You", artist: 'Thomas Bell', price: '$5.99', motif: 'birds', word: 'just because', tint: '#FBF6EA', rating: 4.6, reviews: '210' },
+        { title: 'Two Coffees, One Table', artist: 'Mae Whitfield', price: '$6.49', motif: 'sun', word: 'good morning', tint: '#FBF6EA', rating: 4.8, reviews: '176', isNew: true },
+        { title: 'The Long Way Home', artist: 'Lena Marsh', price: '$6.99', motif: 'branch', word: 'home', tint: '#F6EFE2', rating: 4.7, reviews: '143' },
+        { title: 'You, Every Time', artist: 'Jonah Reyes', price: '$5.99', motif: 'heart', word: 'every time', tint: '#F3EEE6', rating: 4.8, reviews: '301' },
+        { title: 'A Letter I Never Sent', artist: 'Amara Okafor', price: '$7.49', motif: 'seal', word: 'finally', tint: '#F7F0EC', rating: 4.9, reviews: '88', isNew: true },
+        { title: 'My Favorite Kind of Quiet', artist: 'Priya Nand', price: '$6.49', motif: 'moon', word: 'us', tint: '#FBF6EA', rating: 4.7, reviews: '119' },
+        { title: 'Still Choosing You', artist: 'Thomas Bell', price: '$8.49', motif: 'birds', word: 'still', tint: '#F6EFE2', rating: 4.9, reviews: '254' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

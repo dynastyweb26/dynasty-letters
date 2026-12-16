@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #FAF6EE">
+  <div style="background-color: #2B2A2E; background-image: linear-gradient(180deg, #36353A 0%, #2B2A2E 55%, #262529 100%); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 10px 20px; box-sizing: border-box; min-height: 66px">
+    <a href="Main.dc.html" aria-label="Dynasty Letters home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; padding: 4px 6px 4px 0">
+      <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#C9A24B" stroke-width="3" stroke-dasharray="2.4 1.5" stroke-linecap="round"></circle><circle cx="20" cy="20" r="15.5" fill="#C9A24B"></circle><circle cx="20" cy="20" r="12.2" fill="none" stroke="#2B2A2E" stroke-width="0.9"></circle><path d="M13.5 27 C17.5 20 23 14.5 28.5 11.5 C26.6 16.6 21.8 22.2 15.8 26 Z" fill="#2B2A2E"></path><path d="M13.5 27 L11.8 29" stroke="#2B2A2E" stroke-width="1.2" stroke-linecap="round"></path></svg>
+      <span style="display: flex; flex-direction: column; line-height: 1">
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 25px; font-weight: 600; color: #FAF6EE; letter-spacing: 0.01em">Dynasty <span style="color: #C9A24B">Letters</span></span>
+        <span style="font-family: Caveat, cursive; font-size: 15px; color: #D6D0C4; margin-top: 1px">words of life</span>
+      </span>
+    </a>
+    <form role="search" style="flex: 1 1 420px; display: flex; height: 44px; border-radius: 8px; overflow: hidden; min-width: 0; margin: 0">
+      <label for="hdr-occ" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Occasion</label>
+      <select id="hdr-occ" style="border: 0; background: #EFE8DA; color: #1F1E22; padding: 0 8px 0 12px; font-family: Inter, sans-serif; font-size: 13px; border-right: 1px solid #D9CFBC; max-width: 150px">
+        <option>All occasions</option><option>Love</option><option>Birthday</option><option>Sympathy</option><option>Thank You</option><option>Valentine's Day</option>
+      </select>
+      <label for="hdr-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search cards</label>
+      <input id="hdr-q" type="search" placeholder="Search cards, poems and artists" style="flex: 1; min-width: 0; border: 0; padding: 0 14px; font-family: Inter, sans-serif; font-size: 15px; color: #1F1E22; background: #FFFFFF">
+      <button type="submit" aria-label="Search" style="width: 54px; border: 0; background: #C9A24B; display: grid; place-items: center; cursor: pointer; padding: 0">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1E22" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 L20.5 20.5"></path></svg>
+      </button>
+    </form>
+    <div style="display: flex; align-items: center; gap: 8px; flex: none">
+      <a href="#" style="text-decoration: none; color: #FAF6EE; line-height: 1.2; padding: 6px 8px; border-radius: 4px">
+        <span style="display: block; font-size: 12px; color: #D6D0C4">Hello, sign in</span>
+        <span style="display: block; font-size: 14px; font-weight: 700">Account &amp; Saved</span>
+      </a>
+      <a href="#" style="text-decoration: none; color: #FAF6EE; line-height: 1.2; padding: 6px 8px; border-radius: 4px">
+        <span style="display: block; font-size: 12px; color: #D6D0C4">Returns</span>
+        <span style="display: block; font-size: 14px; font-weight: 700">&amp; Orders</span>
+      </a>
+      <a href="#" aria-label="Cart, {{cartCount}} items" style="text-decoration: none; color: #FAF6EE; display: flex; align-items: flex-end; gap: 4px; padding: 6px 8px; position: relative">
+        <span style="position: relative; display: block; width: 38px; height: 32px">
+          <svg aria-hidden="true" width="38" height="32" viewBox="0 0 38 32" fill="none" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4 H7 L11 22 H30 L34 9 H9"></path><circle cx="13.5" cy="28" r="2"></circle><circle cx="27.5" cy="28" r="2"></circle></svg>
+          <span style="position: absolute; top: -6px; left: 16px; min-width: 20px; height: 20px; border-radius: 10px; background: #C9A24B; color: #1F1E22; font-size: 12px; font-weight: 700; display: grid; place-items: center; padding: 0 4px; box-sizing: border-box">{{cartCount}}</span>
+        </span>
+        <span style="font-size: 14px; font-weight: 700">Cart</span>
+      </a>
+    </div>
+  </div>
+  <nav aria-label="Shop" style="background: #3A383D; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 3px 14px; box-sizing: border-box; min-height: 42px">
+    <button style="display: flex; align-items: center; gap: 6px; background: transparent; border: 1px solid transparent; color: #FAF6EE; font-family: Inter, sans-serif; font-size: 14px; font-weight: 700; padding: 8px 10px; border-radius: 4px; cursor: pointer; min-height: 36px">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round"><path d="M4 7 H20 M4 12 H20 M4 17 H20"></path></svg>
+      All
+    </button>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="9">
+      <a href="{{n.href}}" style="color: #FAF6EE; text-decoration: none; font-size: 14px; padding: 8px 10px; border-radius: 4px; border: 1px solid {{n.ring}}">{{n.label}}</a>
+    </sc-for>
+    <a href="Category.dc.html" style="color: #FAF6EE; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 10px; border-radius: 4px; display: flex; align-items: center; gap: 6px; border: 1px solid transparent">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#C9A24B" stroke="#C9A24B" stroke-width="1.2" stroke-linejoin="round"><path d="M12 20.5 C6 16.5 3 13 3.2 9 C3.4 6 5.6 4 8.2 4.1 C10 4.2 11.3 5.3 12 6.8 C12.7 5.3 14.1 4.1 15.9 4.1 C18.6 4.1 20.8 6.1 20.8 9 C20.9 13 18 16.5 12 20.5 Z"></path></svg>
+      Valentine's Shop
+    </a>
+  </nav>
+  <div style="background: #EFE4CB; color: #1F1E22; font-size: 13px; padding: 7px 16px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; text-align: center">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B2A2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 6.2 L20.6 5.8 L20.9 18.2 L3 18.6 Z"></path><path d="M3.2 6.2 L12 13 L20.6 5.8"></path></svg>
+    <span><strong style="font-weight: 600">Printed and mailed within 48 hours</strong> · Free shipping on 3+ cards</span>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cartCount":{"editor":"int","default":0,"min":0,"max":99},"active":{"editor":"enum","options":["none","Best Sellers","New","Love","Birthday","Sympathy","Thank You","Custom Poem","Our Artists"],"default":"none"},"$preview":{"width":1440,"height":150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'none';
+    const labels = ['Best Sellers', 'New', 'Love', 'Birthday', 'Sympathy', 'Thank You', 'Custom Poem', 'Our Artists'];
+    return {
+      cartCount: this.props.cartCount ?? 0,
+      nav: labels.map((l) => ({ label: l, href: l === 'Our Artists' ? 'Artists.dc.html' : 'Category.dc.html', ring: l === active ? 'rgba(250,246,238,0.75)' : 'transparent' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
