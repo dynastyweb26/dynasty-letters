@@ -5,8 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { CartIcon, LockIcon, MenuIcon, SearchIcon } from "./icons";
-import { SHOW_ARTISTS } from "@/lib/flags";
-import { megaMenuGroups, shopNav, valentinesHref } from "@/lib/nav";
+import { MobileMenu } from "./MobileMenu";
+import { shopNav, valentinesHref } from "@/lib/nav";
 
 /**
  * Mobile header, 390 wide.
@@ -14,8 +14,7 @@ import { megaMenuGroups, shopNav, valentinesHref } from "@/lib/nav";
  * - "compact": MHeader.dc.html (search icon, promo strip)
  * - "secure": MHeader.dc.html secure checkout state
  *
- * The menu button opens a simple list of the mega menu groups. The design has no
- * mobile menu board, so this reuses the mega menu content (see handoff notes).
+ * The menu button opens the MobileMenu drawer (MobileMenu.dc.html).
  */
 export function MobileHeader({
   variant = "compact",
@@ -119,30 +118,7 @@ export function MobileHeader({
         <div className="bg-cream px-3 py-[7px] text-center text-xs text-ink">Printed and mailed within 48 hours · Free shipping on 3+ cards</div>
       ) : null}
 
-      {menuOpen ? (
-        <nav aria-label="Cards menu" className="absolute inset-x-0 top-[52px] z-50 max-h-[80vh] overflow-y-auto border-b border-line bg-panel px-4 pb-5 pt-2 shadow-[0_18px_40px_rgba(31,30,34,0.22)]">
-          {megaMenuGroups.map((g) => (
-            <div key={g.slug} className="border-b border-line py-3 last:border-0">
-              <Link href={`/c/${g.slug}`} className="font-serif text-[22px] font-semibold text-ink no-underline">
-                {g.title}
-              </Link>
-              <ul className="m-0 mt-1 flex list-none flex-wrap gap-x-4 p-0">
-                {g.links.map((l) => (
-                  <li key={l.slug}>
-                    <Link href={`/c/${l.slug}`} className="block py-2 text-[15px] text-ink no-underline">
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <div className="flex gap-4 pt-3 text-[15px]">
-            {SHOW_ARTISTS ? <Link href="/artists">Our Artists</Link> : null}
-            <Link href="/custom-poem">Custom Poem</Link>
-          </div>
-        </nav>
-      ) : null}
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </div>
   );
 }
