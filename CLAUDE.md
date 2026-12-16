@@ -25,6 +25,7 @@ Premium greeting card store. Every card has a hand-drawn cover and an original p
    - Secrets only in env vars, never committed.
 7. **Hand-drawn style is decoration only.** Wobbly borders, scribbles and ink icons go on promo tiles, headings, bubbles, empty states. Prices, buttons, forms, cart, checkout and order status stay crisp.
 8. **Stay in scope.** v1 is in `docs/BUILD-PLAN.md`. Anything else goes to a "Later" list, not into the code.
+9. **One branch per phase.** Work on `phase-N-name`, push it, and share the Vercel preview link. Merge to `main` only after it's reviewed. Never push phase work straight to `main`.
 
 ## Design tokens
 
