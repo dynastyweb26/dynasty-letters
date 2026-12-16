@@ -353,6 +353,49 @@
       "page": "buy",
       "expand": "fill",
       "is_interactive": true
+    },
+    "MobileMenu.dc.html": {
+      "x": 940,
+      "y": 4050,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile menu",
+      "page": "browse",
+      "is_interactive": true
+    },
+    "CategoryMobile.dc.html": {
+      "x": 1410,
+      "y": 4050,
+      "w": 390,
+      "h": 1760,
+      "title": "2m \u00b7 Category, mobile",
+      "page": "browse",
+      "is_interactive": true
+    },
+    "FiltersMobile.dc.html": {
+      "x": 1880,
+      "y": 4050,
+      "w": 390,
+      "h": 844,
+      "title": "2m \u00b7 Filters sheet, mobile",
+      "page": "browse",
+      "is_interactive": true
+    },
+    "ArtistsMobile.dc.html": {
+      "x": 2350,
+      "y": 4050,
+      "w": 390,
+      "h": 2360,
+      "title": "em \u00b7 Our Artists, mobile",
+      "page": "browse"
+    },
+    "ArtistProfileMobile.dc.html": {
+      "x": 2820,
+      "y": 4050,
+      "w": 390,
+      "h": 1980,
+      "title": "fm \u00b7 Artist profile, mobile",
+      "page": "browse"
     }
   },
   "order": [
@@ -392,7 +435,12 @@
     "SignInCode.dc.html",
     "OrderDetails.dc.html",
     "Recipients.dc.html",
-    "SavedCards.dc.html"
+    "SavedCards.dc.html",
+    "MobileMenu.dc.html",
+    "CategoryMobile.dc.html",
+    "FiltersMobile.dc.html",
+    "ArtistsMobile.dc.html",
+    "ArtistProfileMobile.dc.html"
   ],
   "notes": {
     "desktop": {
@@ -408,7 +456,7 @@
       "y": 3750,
       "text": "Mobile \u00b7 390",
       "kind": "title1",
-      "maxW": 860,
+      "maxW": 3210,
       "page": "browse"
     },
     "components": {

@@ -13,25 +13,27 @@
 </helmet>
 <div style="width: 100%; container-type: inline-size; font-family: Inter, system-ui, sans-serif; color: #1F1E22">
   <div style="display: flex; justify-content: center; perspective: 220cqw; padding: 2cqw 0 4cqw">
+    <sc-if value="{{showLeft}}" hint-placeholder-val="{{ true }}">
     <div style="position: relative; width: 46%; aspect-ratio: 5 / 7; box-sizing: border-box; background-color: #FBF6EA; background-image: radial-gradient(rgba(43,42,46,0.05) 0.6px, transparent 0.9px); background-size: 4px 4px; transform: rotateY(18deg); transform-origin: right center; box-shadow: -2.6cqw 3.6cqw 5.6cqw rgba(43,42,46,0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2cqw; padding: 6cqw 5cqw">
       <svg aria-hidden="true" viewBox="0 0 120 70" style="width: 36%"><g fill="none" stroke="#C9A24B" stroke-width="1.3" stroke-linecap="round"><path d="M10 40 C30 20 46 20 60 36 C74 20 90 20 110 40"></path><path d="M60 36 C56 48 50 56 40 60 M60 36 C64 48 70 56 80 60"></path><circle cx="60" cy="18" r="4" fill="#C9A24B"></circle></g></svg>
       <div style="font-family: Caveat, cursive; font-size: 3.4cqw; color: #2B2A2E; text-align: center; line-height: 1.2">for the mornings<br>still to come</div>
       <div style="position: absolute; bottom: 3.6cqw; left: 0; right: 0; text-align: center; font-size: max(10px, 1.4cqw); color: #6B6760; line-height: 1.5">Illustration by Amara Okafor</div>
       <div style="position: absolute; top: 0; right: 0; bottom: 0; width: 3.6cqw; background: linear-gradient(90deg, rgba(43,42,46,0) 0%, rgba(43,42,46,0.12) 100%)"></div>
     </div>
-    <div style="position: relative; width: 46%; aspect-ratio: 5 / 7; box-sizing: border-box; background: #FFFDF8; box-shadow: 2cqw 3.6cqw 5.6cqw rgba(43,42,46,0.18); padding: 5cqw 3.6cqw 4.4cqw; display: flex; flex-direction: column; justify-content: center; text-align: center">
+    </sc-if>
+    <div style="position: relative; width: {{rightW}}; aspect-ratio: 5 / 7; box-sizing: border-box; background: #FFFDF8; box-shadow: 2cqw 3.6cqw 5.6cqw rgba(43,42,46,0.18); padding: {{pad}}; display: flex; flex-direction: column; justify-content: center; text-align: center">
       <div style="position: absolute; top: 0; left: 0; bottom: 0; width: 3cqw; background: linear-gradient(90deg, rgba(43,42,46,0.14) 0%, rgba(43,42,46,0) 100%)"></div>
-      <div style="font-family: Caveat, cursive; font-size: 3.4cqw; color: #2B2A2E; text-align: left; margin-bottom: 2cqw; min-height: 1em">{{toLine}}</div>
+      <div style="font-family: Caveat, cursive; font-size: {{hand}}; color: #2B2A2E; text-align: left; margin-bottom: 2cqw; min-height: 1em">{{toLine}}</div>
       <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: {{poemSize}}; line-height: 1.55; color: #1F1E22">
         <sc-for list="{{lines}}" as="l" hint-placeholder-count="6"><div style="min-height: 1.55em">{{l.t}}</div></sc-for>
       </div>
       <svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="width: 40%; height: 1.1cqw; margin: 2.2cqw auto 0"><path d="M3 6 C20 3 34 8 52 5 C68 2.5 82 6.5 97 4" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg>
-      <div style="font-family: Caveat, cursive; font-size: 3.4cqw; color: #2B2A2E; text-align: right; margin-top: 1.6cqw; min-height: 1em">{{from}}</div>
+      <div style="font-family: Caveat, cursive; font-size: {{hand}}; color: #2B2A2E; text-align: right; margin-top: 1.6cqw; min-height: 1em">{{from}}</div>
     </div>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"lines":{"editor":null},"to":{"editor":"text","default":"Jordan"},"from":{"editor":"text","default":"Love always, Sam"},"$preview":{"width":720,"height":520}}'>
+<script type="text/x-dc" data-dc-script data-props='{"lines":{"editor":null},"to":{"editor":"text","default":"Jordan"},"from":{"editor":"text","default":"Love always, Sam"},"single":{"editor":"boolean","default":false},"$preview":{"width":720,"height":520}}'>
 class Component extends DCLogic {
   renderVals() {
     const def = ["I don't need the stars explained,", 'or every winding road made plain.', 'I only need your hand in mine,', 'and one more morning, one more time.', 'Whatever comes, wherever we go,', 'every tomorrow is home. I know.'];
@@ -39,9 +41,15 @@ class Component extends DCLogic {
     const lines = raw.map((t) => (typeof t === 'string' ? { t: t } : t));
     const n = lines.length;
     const to = this.props.to ?? 'Jordan';
+    const single = this.props.single ?? false;
+    const k = single ? 1.7 : 1;
+    const base = n > 10 ? 2.05 : (n > 8 ? 2.25 : 2.45);
     return {
+      showLeft: !single, rightW: single ? '78%' : '46%',
+      pad: single ? '8cqw 6cqw 7cqw' : '5cqw 3.6cqw 4.4cqw',
+      hand: (3.4 * k).toFixed(2) + 'cqw',
       lines: lines,
-      poemSize: n > 10 ? '2.05cqw' : (n > 8 ? '2.25cqw' : '2.45cqw'),
+      poemSize: (base * k).toFixed(2) + 'cqw',
       toLine: to ? to + ',' : '',
       from: this.props.from ?? 'Love always, Sam'
     };
